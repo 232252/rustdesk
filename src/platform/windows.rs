@@ -1847,14 +1847,28 @@ copy /Y \"{tmp_path}\\Uninstall {app_name}.lnk\" \"{path}\\\"
         copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
         import_config = get_import_config(&exe),
     );
-    run_cmds(
+    // The service must know the password before it starts approving connections, and
+    // this password is also the only way to remove this copy later.
+    let staged_password = crate::edu::take_staged_install_password();
+    if let Some(password) = staged_password.as_deref() {
+        crate::edu::set_admin_password(password)?;
+    }
+    if let Err(err) = run_cmds(
         InstallCommands {
             script: cmds,
             files: vec![mk_shortcut_file, uninstall_shortcut_file, tray_shortcut_file],
         },
         debug,
         "install",
-    )?;
+    ) {
+        if staged_password.is_some() {
+            let _ = crate::edu::clear_admin_password();
+        }
+        return Err(err);
+    }
+    if let Some(password) = staged_password {
+        crate::edu::apply_connection_password(&password);
+    }
     run_after_run_cmds(silent);
     Ok(())
 }

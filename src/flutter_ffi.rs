@@ -2234,6 +2234,39 @@ pub fn main_set_unlock_pin(pin: String) -> SyncReturn<String> {
     SyncReturn(set_unlock_pin(pin))
 }
 
+pub fn main_edu_is_password_set() -> SyncReturn<bool> {
+    SyncReturn(crate::edu::is_admin_password_set())
+}
+
+pub fn main_edu_verify_password(password: String) -> SyncReturn<bool> {
+    SyncReturn(crate::edu::verify_admin_password(&password))
+}
+
+pub fn main_edu_set_password(password: String) -> SyncReturn<String> {
+    match crate::edu::set_admin_password(&password) {
+        Ok(()) => SyncReturn(String::default()),
+        Err(err) => SyncReturn(err.to_string()),
+    }
+}
+
+pub fn main_edu_stage_install_password(password: String) {
+    crate::edu::stage_install_password(&password);
+}
+
+pub fn main_edu_uninstall(password: String) -> SyncReturn<String> {
+    if crate::edu::is_admin_password_set() && !crate::edu::verify_admin_password(&password) {
+        return SyncReturn("Wrong password".to_owned());
+    }
+    match crate::edu::uninstall() {
+        Ok(()) => SyncReturn(String::default()),
+        Err(err) => SyncReturn(err.to_string()),
+    }
+}
+
+pub fn main_get_display_name() -> SyncReturn<String> {
+    SyncReturn(crate::edu::display_name())
+}
+
 pub fn main_check_mouse_time() {
     check_mouse_time();
 }

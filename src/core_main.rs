@@ -247,6 +247,14 @@ pub fn core_main() -> Option<CoreMainAction> {
         {
             use crate::platform;
             if args[0] == "--uninstall" {
+                // The local user must not be able to remove the client without the
+                // administrator password; the UI collects it and then calls us again.
+                #[cfg(feature = "flutter")]
+                if crate::edu::is_admin_password_set() {
+                    let mut ui_args = flutter_args.clone();
+                    ui_args.push("--edu-uninstall".to_owned());
+                    return Some(CoreMainAction::StartUi(ui_args));
+                }
                 if let Err(err) = platform::uninstall_me(true) {
                     log::error!("Failed to uninstall: {}", err);
                 }
@@ -387,6 +395,10 @@ pub fn core_main() -> Option<CoreMainAction> {
             return None;
         } else if args[0] == "--uninstall-service" {
             log::info!("start --uninstall-service");
+            if crate::edu::is_admin_password_set() && !crate::edu::uninstall_token_present() {
+                println!("Administrator password required!");
+                return None;
+            }
             crate::platform::uninstall_service(false, true);
             return None;
         } else if args[0] == "--service" {
