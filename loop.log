@@ -4,3 +4,5 @@
 == 020-vm-pkgs end 10:38:27
 == 030-session start 10:38:28
 == 030-session end 10:40:46
+== 040-debs-peer start 10:40:58
+== 040-debs-peer end 10:42:40
