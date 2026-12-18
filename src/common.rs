@@ -129,6 +129,8 @@ pub fn init_sodium() {
 }
 
 pub fn global_init() -> bool {
+    // Must run before anything reads the app name or the option tables.
+    crate::edu::init();
     init_sodium();
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
