@@ -1,0 +1,106 @@
+{"type":"a(sssida{sv})","data":[[]]}
+
+{}
+kgeo: 
+bash: line 1: kill: (-1002) - No such process
+== kde base main launch1
+kde base main launch1: , x maximized=/
+== kde base main click1 at -41,14
+kde base main after click1: , x maximized=/
+== kde base main click2 at -41,14
+kde base main after click2: , x maximized=/
+== kde base main click3 at -41,14
+kde base main after click3: , x maximized=/
+== kde base main double-click at 0,14
+kde base main after double-click: , x maximized=/
+== kde base main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+== kde base main launch2
+kde base main launch2: , x maximized=/
+== kde base main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+--- kde base main launch1
+--- kde base main click1 at -41,14
+--- kde base main click2 at -41,14
+--- kde base main click3 at -41,14
+--- kde base main double-click at 0,14
+--- kde base main close1
+--- kde base main launch2
+--- kde base main close2
+
+== kde pr-full main launch1
+kde pr-full main launch1: , x maximized=/
+== kde pr-full main click1 at -41,14
+kde pr-full main after click1: , x maximized=/
+== kde pr-full main click2 at -41,14
+kde pr-full main after click2: , x maximized=/
+== kde pr-full main click3 at -41,14
+kde pr-full main after click3: , x maximized=/
+== kde pr-full main double-click at 0,14
+kde pr-full main after double-click: , x maximized=/
+== kde pr-full main close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+== kde pr-full main launch2
+kde pr-full main launch2: , x maximized=/
+== kde pr-full main close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+--- kde pr-full main launch1
+--- kde pr-full main click1 at -41,14
+--- kde pr-full main click2 at -41,14
+--- kde pr-full main click3 at -41,14
+--- kde pr-full main double-click at 0,14
+--- kde pr-full main close1
+--- kde pr-full main launch2
+--- kde pr-full main close2
+
+== kde base file-transfer launch1
+kde base file-transfer launch1: , x maximized=/
+== kde base file-transfer click1 at -41,14
+kde base file-transfer after click1: , x maximized=/
+== kde base file-transfer click2 at -41,14
+kde base file-transfer after click2: , x maximized=/
+== kde base file-transfer click3 at -41,14
+kde base file-transfer after click3: , x maximized=/
+== kde base file-transfer double-click at 0,14
+kde base file-transfer after double-click: , x maximized=/
+== kde base file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+== kde base file-transfer launch2
+kde base file-transfer launch2: , x maximized=/
+== kde base file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+--- kde base file-transfer launch1
+--- kde base file-transfer click1 at -41,14
+--- kde base file-transfer click2 at -41,14
+--- kde base file-transfer click3 at -41,14
+--- kde base file-transfer double-click at 0,14
+--- kde base file-transfer close1
+--- kde base file-transfer launch2
+--- kde base file-transfer close2
+
+== kde pr-full file-transfer launch1
+kde pr-full file-transfer launch1: , x maximized=/
+== kde pr-full file-transfer click1 at -41,14
+kde pr-full file-transfer after click1: , x maximized=/
+== kde pr-full file-transfer click2 at -41,14
+kde pr-full file-transfer after click2: , x maximized=/
+== kde pr-full file-transfer click3 at -41,14
+kde pr-full file-transfer after click3: , x maximized=/
+== kde pr-full file-transfer double-click at 0,14
+kde pr-full file-transfer after double-click: , x maximized=/
+== kde pr-full file-transfer close1
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+== kde pr-full file-transfer launch2
+kde pr-full file-transfer launch2: , x maximized=/
+== kde pr-full file-transfer close2
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+--- kde pr-full file-transfer launch1
+--- kde pr-full file-transfer click1 at -41,14
+--- kde pr-full file-transfer click2 at -41,14
+--- kde pr-full file-transfer click3 at -41,14
+--- kde pr-full file-transfer double-click at 0,14
+--- kde pr-full file-transfer close1
+--- kde pr-full file-transfer launch2
+--- kde pr-full file-transfer close2
+
+exit=0 11:13:56

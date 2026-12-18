@@ -1,0 +1,9 @@
+--- kde pr-full main launch1
+--- kde pr-full main click1 at -41,14
+--- kde pr-full main click2 at -41,14
+--- kde pr-full main click3 at -41,14
+--- kde pr-full main double-click at 0,14
+--- kde pr-full main close1
+--- kde pr-full main launch2
+--- kde pr-full main close2
+

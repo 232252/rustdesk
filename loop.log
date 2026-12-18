@@ -20,3 +20,5 @@
 == 090-x11 end 11:02:22
 == 100-kde-setup start 11:02:23
 == 100-kde-setup end 11:05:47
+== 110-kde-tests start 11:07:52
+== 110-kde-tests end 11:13:56

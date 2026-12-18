@@ -1,0 +1,9 @@
+--- kde base main launch1
+--- kde base main click1 at -41,14
+--- kde base main click2 at -41,14
+--- kde base main click3 at -41,14
+--- kde base main double-click at 0,14
+--- kde base main close1
+--- kde base main launch2
+--- kde base main close2
+

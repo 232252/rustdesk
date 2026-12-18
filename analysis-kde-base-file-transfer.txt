@@ -1,0 +1,9 @@
+--- kde base file-transfer launch1
+--- kde base file-transfer click1 at -41,14
+--- kde base file-transfer click2 at -41,14
+--- kde base file-transfer click3 at -41,14
+--- kde base file-transfer double-click at 0,14
+--- kde base file-transfer close1
+--- kde base file-transfer launch2
+--- kde base file-transfer close2
+

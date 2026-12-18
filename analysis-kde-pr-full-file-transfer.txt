@@ -1,0 +1,9 @@
+--- kde pr-full file-transfer launch1
+--- kde pr-full file-transfer click1 at -41,14
+--- kde pr-full file-transfer click2 at -41,14
+--- kde pr-full file-transfer click3 at -41,14
+--- kde pr-full file-transfer double-click at 0,14
+--- kde pr-full file-transfer close1
+--- kde pr-full file-transfer launch2
+--- kde pr-full file-transfer close2
+
