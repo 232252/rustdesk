@@ -1,0 +1,5 @@
+
+✅ a window opened maximized is not unmaximized
+✅ title bar keeps the maximized look the window still reports
+
+🎉 2 tests passed.

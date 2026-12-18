@@ -1,0 +1,19 @@
+{"conclusion":"success","headSha":"4b35dc63a2238b23e9311d57aa59ae6980461708"}
+4b35dc63a2238b23e9311d57aa59ae6980461708
+247b860a3b6a1b15fff94b0a2b6b58fdae5b9472 flutter/lib/common.dart
+4a7fb6deabcc25951172167741821ba158d033b3 flutter/lib/desktop/widgets/remote_toolbar.dart
+fb0d12a43aab27bcd073ee323da653ee5f3372ad flutter/lib/desktop/widgets/tabbar_widget.dart
+fe64cbae6bfc92c3f3f1732d462560502ba4de4a flutter/pubspec.lock
+6f9b923d95bb1cec982d5e23b61d361dc4f77ba0 flutter/pubspec.yaml
+c2efe4479e2373cea2bf070e23a95e7ce90bcd72 flutter/test/linux_compositor_maximized_test.dart
+window_manager: /home/runner/.pub-cache/git/window_manager-07f7ab196f09978cea610e6db66508051436fdf9/
+122:    if (!Platform.isLinux && await isMaximized()) await unmaximize();
+flutter test test/linux_compositor_maximized_test.dart: exit 0
+flutter test (all): exit 0
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  flutter/build/linux/x64/release/bundle/rustdesk
+0b8098e69d40fe3acbcaad65f16d683adf2fa0e56399c7bf1bbd4d4dd05802d0  flutter/build/linux/x64/release/bundle/lib/libapp.so
+bfc16fef88f4a863f3e5b60c898f53fc88915571a68e9853e654df18ce3db0e3  /home/runner/work/_temp/debroot/usr/share/rustdesk/lib/librustdesk.so
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  /home/runner/w/rd4-pr/usr/share/rustdesk/rustdesk
+0b8098e69d40fe3acbcaad65f16d683adf2fa0e56399c7bf1bbd4d4dd05802d0  /home/runner/w/rd4-pr/usr/share/rustdesk/lib/libapp.so
+0b8098e69d40fe3acbcaad65f16d683adf2fa0e56399c7bf1bbd4d4dd05802d0  /opt/rd-pr/usr/share/rustdesk/lib/libapp.so
+exit=0 11:58:00

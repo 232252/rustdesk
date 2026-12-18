@@ -1,0 +1,463 @@
+
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: Linux inserts each IME commit once across GTK preedit updates (variant: TargetPlatform.linux)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: Linux Ctrl+V is not paste
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: reports SGR wheel buttons without the Shift modifier bit
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: reports normal-encoding wheel buttons in the 64..67 range
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: leaves non-wheel buttons to the upstream handler
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: dragging below scrolls and extends selection
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_mouse_handler_test.dart: tmux mouse input is reported without local selection
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: kDefaultShortcutBindings matches fixture
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: save order preserves macOS control modifier
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: shortcutBindingMapsFrom ignores malformed bindings
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: shortcutBindingMapsFrom ignores malformed binding fields
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: shortcutBindingMapsFrom preserves unbound and unknown bindings
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: platform filtering ignores malformed binding fields
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: shortcutModSetFrom ignores malformed modifiers
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: non-desktop defaults exclude desktop-only and tab shortcuts
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: filterKeyboardShortcutActionGroupsForPlatform strips desktop-only
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: filterKeyboardShortcutActionGroupsForPlatform hides Toggle Recording on Web/iOS
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: filterKeyboardShortcutActionGroupsForPlatform keeps full set on desktop
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: Wayland hides relative mouse mode but keeps screenshot
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: filterKeyboardShortcutActionGroupsForPlatform drops empty groups
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: physicalKeyName covers the supported-keys fixture
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: enable seeds defaults only for a config without bindings
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: ShortcutConfig.parse reads the flags and bindings once
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: Wayland active config preserves stored bindings and flags
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: active saved bindings follow Settings capabilities without reseeding
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: non-US layouts record and match the physical key
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_shortcuts_test.dart: kShortcutActionsRunOnKeyUp matches the fixture and names real actions
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/to_release_raw_keys_test.dart: ToReleaseRawKeys.release releases Super pressed while Ctrl is held
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/to_release_raw_keys_test.dart: ToReleaseRawKeys.release releases every key of an Alt, Ctrl, Shift chord
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/to_release_raw_keys_test.dart: ToReleaseRawKeys.release does not release modifiers that were already released
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_page_scroll_test.dart: a notch at one screen at a time keeps its direction
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_submenu_test.dart: submenu preserves mixed entries and their close policies
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_submenu_test.dart: disabled submenu cannot open and can close its parent on cancel
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_alt_screen_scroll_test.dart: alternate screen reports trackpad after main-screen history (variant: TargetPlatform.macOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_alt_screen_scroll_test.dart: leaving alternate screen restores local trackpad scrollback (variant: TargetPlatform.macOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_alt_screen_scroll_test.dart: alternate screen without mouse capture still simulates arrows (variant: TargetPlatform.macOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_model_lifecycle_test.dart: builds its terminal with the wheel button fix
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/keyboard_mode_setting_test.dart: Keyboard mode is hidden when only Input source 2 is available
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/peer_card_menu_semantics_test.dart: More physical clicks opens once without connecting the card
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: formatID groups typed IDs from the right
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: formatID ignores line breaks, tabs and non-breaking spaces from a paste
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: formatID keeps the relay suffix
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: formatID leaves non-numeric input alone
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: trimID drops all whitespace
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/id_formatter_test.dart: pasting an ID with a trailing newline formats it like typing
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/peer_card_menu_semantics_test.dart: More semantic tap opens once without connecting the card
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/peer_card_menu_semantics_test.dart: More keyboard opens once without connecting the card
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/uri_login_method_test.dart: request-approval links preserve their connection type
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/uri_login_method_test.dart: omitted and empty passwords retain automatic login
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/uri_login_method_test.dart: request-approval ignores an explicit password in either order
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/server_settings_dialog_test.dart: server settings text fields preserve literal input
+❎ /home/runner/work/rustdesk/rustdesk/flutter/test/macos_main_window_restore_test.dart: main window reopens on a display above the primary one (skipped)
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/account_password_login_test.dart: (setUpAll)
+_globalFFI init
+registerEventHandler callback_query_onlines address book peer
+registerEventHandler load_address_book_peers address book peer
+registerEventHandler callback_query_onlines group peer
+registerEventHandler load_group_peers group peer
+registerEventHandler callback_query_onlines recent peer
+registerEventHandler load_recent_peers recent peer
+registerEventHandler callback_query_onlines fav peer
+registerEventHandler load_fav_peers fav peer
+registerEventHandler callback_query_onlines discovered peer
+registerEventHandler load_lan_peers discovered peer
+_globalFFI init end
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/account_password_login_test.dart: account password visibility with option ""
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_bottom_sheet_test.dart: keeps action buttons above bottom system navigation bar
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/account_password_login_test.dart: account password visibility with option "N"
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_bottom_sheet_test.dart: preserves default height when bottom inset is zero
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/account_password_login_test.dart: account password visibility with option "Y"
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/account_password_login_test.dart: OIDC-only login shows loading before an empty provider response
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: only the shape in use keeps an image, and a shape its native cursor holds keeps no pixels
+Register custom cursor with key 0__1_80000000_80000000_8_8 (0.0,0.0)
+Register custom cursor with key 0__2_80000000_80000000_8_8 (0.0,0.0)
+Register custom cursor with key 0__3_80000000_80000000_8_8 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: the shape in use keeps its pixels, and a new raster is made at once
+Register custom cursor with key 1__1_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 1__1_160000000_160000000_16_16 (0.0,0.0)
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_recording_dialog_test.dart: Tab reaches Save without replacing a recorded Ctrl+Tab (variant: TargetPlatform.windows)
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: native cursors stay for the session, every raster of every shape
+Register custom cursor with key 2__0_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__1_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__2_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__3_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__4_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__5_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__6_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__7_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__8_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__9_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__10_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__11_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__12_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__13_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__14_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__15_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__16_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__17_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__18_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__19_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__20_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__21_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__22_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__23_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__24_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__25_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__26_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__27_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__28_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__29_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__30_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__31_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__32_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__33_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__34_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__35_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__36_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__37_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__38_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__39_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__40_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__41_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__42_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__43_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__44_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__45_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__46_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__47_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__48_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__49_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__50_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__51_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__52_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__53_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__54_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__55_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__56_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__57_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__58_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__59_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__60_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__61_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__62_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__63_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__64_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__65_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__66_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__67_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__68_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__69_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__70_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__71_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__72_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__73_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__74_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__75_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__76_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__77_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__78_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__79_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__80_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__81_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__82_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__83_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__84_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__85_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__86_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__87_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__88_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__89_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__90_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__91_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__92_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__93_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__94_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__95_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__96_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__97_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__98_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 2__99_320000000_320000000_32_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: a new raster of a shape without pixels keeps the cursor shown before
+Register custom cursor with key 3__1_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 3__2_320000000_320000000_32_32 (0.0,0.0)
+Register custom cursor with key 3__1_160000000_160000000_16_16 (0.0,0.0)
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: a shape painted again is decoded again, the last one shown meanwhile
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: a moved tab carries the id in use, and its window asks the core
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_replay_test.dart: a tab closing does not delete the cursors of another tab
+Register custom cursor with key 7__-1_320000000_320000000_32_32 (16.0,16.0)
+Register custom cursor with key 8__-1_320000000_320000000_32_32 (16.0,16.0)
+deleting cursor with key 7__-1_320000000_320000000_32_32
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/dialog_text_field_focus_test.dart: dialog text field keeps the caret when it regains focus (variant: TargetPlatform.linux)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/dialog_text_field_focus_test.dart: dialog text field keeps the caret when it regains focus (variant: TargetPlatform.macOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/dialog_text_field_focus_test.dart: dialog text field keeps the caret when it regains focus (variant: TargetPlatform.windows)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Windows VK_MENU shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Windows RAlt shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Linux VK_MENU shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Linux RAlt shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Mac OS VK_MENU shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: Legacy Mac OS RAlt shortcut releases modifiers before dispatch
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-os-password hides OS Password
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-send-clipboard-keystrokes hides Send clipboard keystrokes
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-view-camera hides View camera
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-terminal hides Terminal (beta)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-tcp-tunneling hides TCP tunneling
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-view-camera-menu hides View camera
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-terminal-menu hides Terminal (beta)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-tcp-tunneling-menu hides TCP tunneling
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hiding switch_sides removes its menu entry
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hiding screenshot removes its menu entry
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-display-settings blocks toggle_mute but allows text chat
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: hide-toolbar-keyboard-settings blocks keyboard_mode_map but allows text chat
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: the voice call shortcut respects the toolbar option
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: fresh Chat shortcut sends through its outgoing session
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: a removed menu action cannot run its cached callback
+shortcut_triggered: no handler for mute
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: an action becomes available without reopening its menu
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: refresh finishes before invoking the current callback
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/shortcut_model_test.dart: closing during a refresh prevents late registration and dispatch
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/peer_window_frame_test.dart: a peer without a saved frame keeps the window size, not its offset
+Saving frame: 1: 1920.0/1053.0, offset:288.0/169.0, isMaximized:false, isFullscreen:true
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/quality_monitor_transport_test.dart: the quality monitor names the WebRTC transport only on web
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/remote_id_autocomplete_test.dart: refreshing recent peers keeps the remote ID caret (variant: TargetPlatform.windows)
+_globalFFI init
+registerEventHandler callback_query_onlines address book peer
+registerEventHandler load_address_book_peers address book peer
+registerEventHandler callback_query_onlines group peer
+registerEventHandler load_group_peers group peer
+registerEventHandler callback_query_onlines recent peer
+registerEventHandler load_recent_peers recent peer
+registerEventHandler callback_query_onlines fav peer
+registerEventHandler load_fav_peers fav peer
+registerEventHandler callback_query_onlines discovered peer
+registerEventHandler load_lan_peers discovered peer
+_globalFFI init end
+registerEventHandler callback_query_onlines AllPeersLoader
+unregisterEventHandler callback_query_onlines AllPeersLoader
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across toggle_view_only
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across toggle_show_my_cursor
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across toggle_mute
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across close_tab
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across switch_tab_next
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across switch_tab_prev
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across restart_remote
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across switch_sides
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across toggle_chat
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: forwarded W retains correct ownership across send_clipboard_keystrokes
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: toggle_view_only cleanup skips released keys and cancels after session close
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: toggle_chat cleanup skips released keys and cancels after session close
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: send_clipboard_keystrokes cleanup skips released keys and cancels after session close
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: owns each overlapping shortcut key until its own release
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: binding changes do not forward a previously consumed key
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: unmatched key stays forwarded when modifiers change during repeat
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: auto-repeat cannot trigger an action again
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: releases remote modifiers before running the action
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: native clipboard prompt can be repeated immediately after cancelling
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: native clipboard waits for outstanding remote modifier releases
+❎ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: Web clipboard still runs on key down for browser activation (skipped)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: closing a clipboard owner preserves another session release
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: closing the session drops its pending action but keeps the fired key
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: focus-changing actions run when the key is released
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: closing the session drops its action pending on key release
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: raw legacy shortcuts own repeats and release after modifiers change
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: shortcut key ownership follows focus to another session
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: closing another session keeps every fired key owned
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: restores released modifiers before the next ordinary map key
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: modifier events do not replay previously released modifiers
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: session closure drops pending modifier replay
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: view-only resume restores only still-held modifiers (releaseControl=false)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/local_flutter_shortcuts_test.dart: view-only resume restores only still-held modifiers (releaseControl=true)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/terminal_keyboard_utils_test.dart: mobile terminal keyboard layout keeps the latest key order from the reviewed PR layout
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_default_test.dart: a shape the core cannot give shows the default cursor at once
+Register custom cursor with key 0__1_80000000_80000000_8_8 (0.0,0.0)
+Cursor 2 is not kept by the core
+Register custom cursor with key 0__-1_320000000_320000000_32_32 (16.0,16.0)
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cm_tab_dropdown_test.dart: CM dropdown displays hidden sessions without a close button
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/floating_mouse_safe_area_test.dart: the wheel stays on screen beside a landscape cutout
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/floating_mouse_safe_area_test.dart: a button saved below a portrait cutout comes back on screen
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/autocomplete_peer_merge_test.dart: merged autocomplete peers keep address book metadata and online state
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/autocomplete_peer_merge_test.dart: online callback updates currently displayed options
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: submenu highlight stays steady while opening
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: menu hover paints one full row and keeps its action
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: menu actions have one Tab stop and RDP edit stays independent
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/linux_window_restore_test.dart: maximized Linux window keeps its layout after minimize and restore
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: parent actions remain clickable while the submenu is open
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: parent hover and dialog action work during the close delay
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/download_path_test.dart: downloads refuse peer listing names that escape the local folder
+path: /remote/report.txt, toPath: /downloads, to: /downloads/report.txt
+jobError {id: 2, file_num: 0, err: Invalid file name: ../outside.txt}
+jobError {id: 3, file_num: 0, err: Invalid file name: /outside.txt}
+jobError {id: 4, file_num: 0, err: Invalid file name: .}
+jobError {id: 5, file_num: 0, err: Invalid file name: ..}
+jobError {id: 6, file_num: 0, err: Invalid file name: }
+jobError {id: 7, file_num: 0, err: Invalid file name: bad name}
+jobError {id: 8, file_num: 0, err: Invalid file name: ../outside.txt}
+jobError {id: 9, file_num: 0, err: Invalid file name: /outside.txt}
+jobError {id: 10, file_num: 0, err: Invalid file name: .}
+jobError {id: 11, file_num: 0, err: Invalid file name: ..}
+jobError {id: 12, file_num: 0, err: Invalid file name: }
+jobError {id: 13, file_num: 0, err: Invalid file name: bad name}
+jobError {id: 14, file_num: 0, err: Invalid file name: ..\outside.txt}
+jobError {id: 15, file_num: 0, err: Invalid file name: C:\outside.txt}
+jobError {id: 16, file_num: 0, err: Invalid file name: \\host\share}
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/download_path_test.dart: empty-directory downloads reject paths outside the selected folder
+path: /remote/docs, toPath: /downloads, to: /downloads/docs
+jobError {id: 1, file_num: 0, err: Invalid download directory: /remote/other/empty}
+path: /remote/docs, toPath: /downloads, to: /downloads/docs
+jobError {id: 2, file_num: 0, err: Invalid download directory: /remote/docs/../out}
+path: /remote/docs, toPath: /downloads, to: /downloads/docs
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: Enter on the first switch row focus toggles the option
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/download_path_test.dart: empty-directory downloads refuse existing local links
+path: /remote/docs, toPath: /tmp/rustdesk_download_NPNVES/downloads, to: /tmp/rustdesk_download_NPNVES/downloads/docs
+jobError {id: 1, file_num: 0, err: Download directory contains a link: /tmp/rustdesk_download_NPNVES/downloads/docs}
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: Enter on the first radio menu row focus selects the option
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: Enter on the first radio submenu row focus selects the option
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/popup_menu_hover_test.dart: checkbox and row toggle once without closing the menu
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/api_server_warning_test.dart: warns only for remote HTTP endpoints
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/api_server_warning_test.dart: warning follows API and ID changes using the resolved endpoint
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/api_server_warning_test.dart: resolver failures are reported without breaking the server form
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_navigation_keys_test.dart: navigation keys move the selection and stop at the ends
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_navigation_keys_test.dart: shift extends and shrinks the range from the anchor
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_navigation_keys_test.dart: page keys go to the visible edge before paging
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_manager_navigation_keys_test.dart: Enter does not reach type-to-search
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/android_file_transfer_setup_test.dart: skipping folder setup suppresses later prompts
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/android_file_transfer_setup_test.dart: canceling setup leaves it available at the next entry
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart: a window opened maximized is not unmaximized
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart: title bar keeps the maximized look the window still reports
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_notch_accumulator_test.dart: eight 15/120 events of a notch send one step
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_notch_accumulator_test.dart: only a one-notch event, or one of far more, is left to the caller
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_notch_accumulator_test.dart: with a bound of one notch, only parts of a notch add up
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_notch_accumulator_test.dart: an event steps only on the axis it moves most
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/wheel_notch_accumulator_test.dart: a lost event costs no notch and adds no step
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: last approval item stays open on click and when exiting below it
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: approval delays closing over parent items and cancels on leaving
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: submenu prefers the left screen edge when neither side fits
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: approval submenu opens beside its parent on either screen edge
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/windows_cm_window_position_test.dart: CM side panel opens in one move at the right edge of a 100% monitor
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/windows_cm_window_position_test.dart: CM side panel keeps its size on a 150% monitor
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: approval trigger has one Tab stop and opens with Enter
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: tapping outside the approval submenu closes both menus
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: approval text and arrow align with normal menu items
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: normal connections and RDP editing remain direct actions
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: SAF retry after completion
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: SAF retry after reconnect
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: one approval menu offers all connection types and closes both menus (variant: TargetPlatform.android)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: SAF retry after dispatch reconnect
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: deletion confirms all five files despite refreshed selection
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: the Windows drive list keeps its drives under every sort
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: sorting by type groups files by extension, then by name
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: sorting a large folder by size or modified time is fast
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: one approval menu offers all connection types and closes both menus (variant: TargetPlatform.iOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: one approval menu offers all connection types and closes both menus (variant: TargetPlatform.linux)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: one approval menu offers all connection types and closes both menus (variant: TargetPlatform.macOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: the chosen sort order applies when file transfer opens again
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: one approval menu offers all connection types and closes both menus (variant: TargetPlatform.windows)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: the whole approval row opens the submenu on a narrow screen (variant: TargetPlatform.android)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/request_approval_menu_test.dart: the whole approval row opens the submenu on a narrow screen (variant: TargetPlatform.iOS)
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: reconnecting keeps the sort order each pane chose
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: a fast remote response is matched after registration
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: a resolved Home path completes the sole empty-path request
+init remote home: /home/user
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: an automatic response initializes Home without a pending request
+init remote home: /home/user
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: a read error completes the sole pending request
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: same-path requests share the pending read
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: same-path requests with different hidden options are serialized
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: session invalidation cancels active and waiting reads
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/file_model_test.dart: navigation ignores stale directory responses
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: native cursor size ((4, 64), 0.5, (2, 32))
+Register custom cursor with key 0_size_(4, 64)_20000000_320000000_2_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: native cursor size ((8, 8), 0.5, (12, 12))
+Register custom cursor with key 1_size_(8, 8)_120000000_120000000_12_12 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: cursor resize limits preserve the last valid raster
+Register custom cursor with key 2_size_(30, 20)_5120000000_3413333333_512_342 (68.26666666666667,119.7)
+Cursor (30, 20): rejected scale 17.1 for 30x20; using 17.066666666666666 (maximum raster side 512).
+Register custom cursor with key 2_size_(30, 20)_300000000_200000000_30_20 (4.0,7.0)
+Register custom cursor with key 3_size_(20, 30)_3413333333_5120000000_342_512 (68.4,119.46666666666667)
+Cursor (20, 30): rejected scale 17.1 for 20x30; using 17.066666666666666 (maximum raster side 512).
+Register custom cursor with key 3_size_(20, 30)_200000000_300000000_20_30 (4.0,7.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: Windows peer cursor alpha survives resizing ([128, 0, 0, 128], 128)
+Register custom cursor with key 4__alpha_320000000_320000000_32_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: Windows peer cursor alpha survives resizing ([255, 0, 0, 255, 0, 0, 0, 0], 127)
+Register custom cursor with key 5__alpha_320000000_320000000_32_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: original zoom=false follows the live DPR and peer scale
+Register custom cursor with key 6_size_(64, 64)_1280000000_1280000000_128_128 (0.0,0.0)
+Register custom cursor with key 6_size_(64, 64)_256000000_256000000_26_26 (0.0,0.0)
+Register custom cursor with key 6_size_(64, 64)_320000000_320000000_32_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: adaptive zoom=false follows the live DPR and peer scale
+Register custom cursor with key 7_size_(64, 64)_640000000_640000000_64_64 (0.0,0.0)
+Register custom cursor with key 7_size_(64, 64)_256000000_256000000_26_26 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: adaptive zoom=true follows the live DPR and peer scale
+Register custom cursor with key 8_size_(64, 64)_640000000_640000000_64_64 (0.0,0.0)
+Register custom cursor with key 8_size_(64, 64)_160000000_160000000_16_16 (0.0,0.0)
+Register custom cursor with key 8_size_(64, 64)_320000000_320000000_32_32 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: custom zoom=false follows the live DPR and peer scale
+Register custom cursor with key 9_size_(64, 64)_640000000_640000000_64_64 (0.0,0.0)
+Register custom cursor with key 9_size_(64, 64)_256000000_256000000_26_26 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/cursor_size_test.dart: custom zoom=true follows the live DPR and peer scale
+Register custom cursor with key 10_size_(64, 64)_5120000000_5120000000_512_512 (0.0,0.0)
+Register custom cursor with key 10_size_(64, 64)_1024000000_1024000000_103_103 (0.0,0.0)
+Register custom cursor with key 10_size_(64, 64)_1280000000_1280000000_128_128 (0.0,0.0)
+::endgroup::
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/floating_mouse_cursor_offset_test.dart: cancelling a double-tap hold releases left
+CustomTouchGestureRecognizer init
+addAllowedPointer
+PointerUpEvent
+addAllowedPointer
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/floating_mouse_cursor_offset_test.dart: virtual mouse reports the handle in canvas coordinates
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldReleaseStaleMobileShift releases one-shot mobile shift after a text key
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldReleaseStaleMobileShift does not release when shift is still physically pressed
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldApplyTerminalInputModifiers rejects terminal control bytes and multi-character sequences
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: applyTerminalInputModifiers maps the complete Ctrl symbol range
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: applyTerminalInputModifiers applies Ctrl before Alt for combined modifiers
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: prepareTerminalInputPayload normalizes a mobile keyboard Enter to carriage return
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: prepareTerminalInputPayload keeps Ctrl+J as line feed on mobile
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: prepareTerminalInputPayload does not apply Alt to a terminal control byte
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: prepareTerminalInputPayload keeps decomposed graphemes intact with locked keyboard modifiers
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: prepareTerminalInputPayload wraps paste without applying locked modifiers
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldHandleTerminalPasteShortcut handles only Ctrl+Shift+V on Linux with a virtual lock
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldHandleTerminalPasteShortcut handles Ctrl+V and Meta+V when a virtual modifier lock is active
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/input_modifier_utils_test.dart: shouldClearTerminalModifiersWhenRow3Collapses clears visible modifier state when expanded row is collapsed
+::group::✅ /home/runner/work/rustdesk/rustdesk/flutter/test/waiting_for_image_dialog_test.dart: (setUpAll)
+_globalFFI init
+registerEventHandler callback_query_onlines address book peer
+registerEventHandler load_address_book_peers address book peer
+registerEventHandler callback_query_onlines group peer
+registerEventHandler load_group_peers group peer
+registerEventHandler callback_query_onlines recent peer
+registerEventHandler load_recent_peers recent peer
+registerEventHandler callback_query_onlines fav peer
+registerEventHandler load_fav_peers fav peer
+registerEventHandler callback_query_onlines discovered peer
+registerEventHandler load_lan_peers discovered peer
+_globalFFI init end
+::endgroup::
+✅ /home/runner/work/rustdesk/rustdesk/flutter/test/waiting_for_image_dialog_test.dart: no waiting dialog is left after a repeated wait is dismissed
+
+🎉 223 tests passed, 2 skipped.
