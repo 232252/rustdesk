@@ -1,0 +1,232 @@
++ source /home/runner/w/src/e2e/i17703/hypr/lib.sh
+++ W=/home/runner/w
+++ E=/home/runner/w/src/e2e/i17703
+++ F=/home/runner/w/src/e2e/i17703/hypr
+++ OUTD=/home/runner/w/out
+++ OSPW=e2epass1
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
+++ HY='H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ SW=1600
+++ SH=1000
++ source /home/runner/w/src/e2e/i17703/hypr/tests.sh
+++ X5='sudo -u alice env DISPLAY=:5 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ KD='sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=$(cd /run/user/1000 && ls -d wayland-[0-9] | head -1) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
++ cd /home/runner/w
++ vm 'printf "[Autologin]\nUser=alice\nSession=hyprland\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'printf "[Autologin]\nUser=alice\nSession=hyprland\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ sleep 20
++ wait_ssh
+++ seq 1 120
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ return 0
++ sleep 40
++ vm 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ vmcp /home/runner/w/rdpw root@127.0.0.1:/tmp/e2e/pw
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/rdpw root@127.0.0.1:/tmp/e2e/pw
++ vm 'chown alice:alice /tmp/e2e/pw; chmod 600 /tmp/e2e/pw'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'chown alice:alice /tmp/e2e/pw; chmod 600 /tmp/e2e/pw'
++ hy hyprctl version
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl version'
++ head -1
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl version'
+Hyprland 0.57.2 built from branch v0.57.2 at commit 11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947 clean (VERSION: bump to 0.57.2).
++ set +x
+ok
+== tiled pr main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr main close1 at 1565,35
+== tiled pr main kill1
+bash: line 1: kill: (-681) - No such process
+== tiled pr main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr main close2 at 1565,35
+== tiled pr main kill2
+bash: line 1: kill: (-1155) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- tiled pr main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr main close1 at 1565,35
+--- tiled pr main kill1
+--- tiled pr main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr main close2 at 1565,35
+--- tiled pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+== tiled pr file-transfer launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr file-transfer click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr file-transfer click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr file-transfer click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr file-transfer close1 at 1565,35
+== tiled pr file-transfer kill1
+bash: line 1: kill: (-1387) - No such process
+== tiled pr file-transfer launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr file-transfer close2 at 1565,35
+== tiled pr file-transfer kill2
+bash: line 1: kill: (-1747) - No such process
+--- tiled pr file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click1 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click2 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click3 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer close1 at 1565,35
+--- tiled pr file-transfer kill1
+--- tiled pr file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer close2 at 1565,35
+--- tiled pr file-transfer kill2
+
+total toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): unset_maximized x3
+ok
+== suppress pr main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main close1 at 1565,35
+== suppress pr main kill1
+bash: line 1: kill: (-1970) - No such process
+== suppress pr main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress pr main close2 at 1565,35
+== suppress pr main kill2
+bash: line 1: kill: (-2409) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- suppress pr main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- suppress pr main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress pr main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress pr main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress pr main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress pr main close1 at 1565,35
+--- suppress pr main kill1
+--- suppress pr main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- suppress pr main close2 at 1565,35
+--- suppress pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+ok
+== float pr main launch1
+launch1: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr main click1 at 1159,214
+after click1: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float pr main click2 at 1558,15
+after click2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr main click3 at 1159,214
+after click3: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float pr main double-click at 800,15
+after double-click: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr main close1 at 1186,214
+== float pr main kill1
+bash: line 1: kill: (-2667) - No such process
+== float pr main launch2
+launch2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr main close2 at 1186,214
+== float pr main kill2
+bash: line 1: kill: (-3110) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- float pr main launch1
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float pr main click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float pr main click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float pr main click3 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float pr main double-click at 800,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float pr main close1 at 1186,214
+--- float pr main kill1
+--- float pr main launch2
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float pr main close2 at 1186,214
+--- float pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+exit=0 11:31:16

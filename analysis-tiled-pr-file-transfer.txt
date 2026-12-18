@@ -1,0 +1,25 @@
+--- tiled pr file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click1 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click2 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer click3 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer close1 at 1565,35
+--- tiled pr file-transfer kill1
+--- tiled pr file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled pr file-transfer close2 at 1565,35
+--- tiled pr file-transfer kill2
+
+total toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): unset_maximized x3
