@@ -72,6 +72,11 @@ class _InstallPageBodyState extends State<_InstallPageBody>
   final RxBool showProgress = false.obs;
   final RxBool btnEnabled = true.obs;
   final RxBool cancelEnabled = true.obs;
+  // Only a first install needs the administrator password; upgrades keep the stored one.
+  final bool needsAdminPassword = !bind.mainEduIsPasswordSet();
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmController;
+  final RxString passwordError = ''.obs;
 
   // todo move to theme.
   final buttonStyle = OutlinedButton.styleFrom(
@@ -81,6 +86,8 @@ class _InstallPageBodyState extends State<_InstallPageBody>
 
   _InstallPageBodyState() {
     controller = TextEditingController(text: bind.installInstallPath());
+    passwordController = TextEditingController();
+    confirmController = TextEditingController();
     final installOptions = jsonDecode(bind.installInstallOptions());
     startmenu.value = installOptions['STARTMENUSHORTCUTS'] != '0';
     desktopicon.value = installOptions['DESKTOPSHORTCUTS'] != '0';
@@ -119,6 +126,8 @@ class _InstallPageBodyState extends State<_InstallPageBody>
   @override
   void dispose() {
     windowManager.removeListener(this);
+    passwordController.dispose();
+    confirmController.dispose();
     super.dispose();
   }
 
@@ -251,6 +260,56 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                       )
                     ],
                   )).marginSymmetric(vertical: 2 * em),
+              if (needsAdminPassword) ...[
+                Text('设置管理密码',
+                    style: Theme.of(context).textTheme.titleSmall)
+                    .marginSymmetric(vertical: em / 2),
+                const Text('该密码用于解锁本机界面、卸载客户端和远程连接，请妥善保管。'),
+                Table(
+                  columnWidths: const {
+                    0: IntrinsicColumnWidth(),
+                    2: IntrinsicColumnWidth(),
+                  },
+                  defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                  children: [
+                    TableRow(
+                      children: [
+                        Text('${translate('Password')}:')
+                            .marginOnly(right: 10),
+                        TextField(
+                          controller: passwordController,
+                          obscureText: true,
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ).marginOnly(right: 10),
+                        const SizedBox.shrink(),
+                      ],
+                    ),
+                    TableRow(
+                      children: [
+                        Text('确认密码:').marginOnly(right: 10),
+                        TextField(
+                          controller: confirmController,
+                          obscureText: true,
+                          decoration: const InputDecoration(
+                            border: OutlineInputBorder(),
+                            isDense: true,
+                          ),
+                        ).marginOnly(right: 10),
+                        const SizedBox.shrink(),
+                      ],
+                    ),
+                  ],
+                ),
+                Obx(() => passwordError.value.isEmpty
+                    ? const SizedBox.shrink()
+                    : Text(passwordError.value,
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.error))
+                        .marginOnly(top: em / 2)),
+              ],
               Row(
                 children: [
                   Expanded(
@@ -297,8 +356,27 @@ class _InstallPageBodyState extends State<_InstallPageBody>
         ));
   }
 
+  /// Returns true when the password fields are acceptable for a first install.
+  Future<bool> _validateAdminPassword() async {
+    if (!needsAdminPassword) return true;
+    final password = passwordController.text.trim();
+    if (password.length < 4) {
+      passwordError.value = '密码至少 4 位';
+      return false;
+    }
+    if (password != confirmController.text.trim()) {
+      passwordError.value = '两次输入的密码不一致';
+      return false;
+    }
+    passwordError.value = '';
+    // Handed to the install step in the same process, so it never reaches a command line.
+    await bind.mainEduStageInstallPassword(password: password);
+    return true;
+  }
+
   Future<void> install() async {
     if (!btnEnabled.value) return;
+    if (!await _validateAdminPassword()) return;
     final installPath = controller.text;
     do_install() {
       btnEnabled.value = false;
