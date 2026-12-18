@@ -1,0 +1,136 @@
++ source /home/runner/w/src/e2e/i17703/hypr/lib.sh
+++ W=/home/runner/w
+++ E=/home/runner/w/src/e2e/i17703
+++ F=/home/runner/w/src/e2e/i17703/hypr
+++ OUTD=/home/runner/w/out
+++ OSPW=e2epass1
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
+++ HY='H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ SW=1600
+++ SH=1000
++ cd /home/runner/w
++ vm 'pacman -S --noconfirm --needed plasma-desktop > /tmp/pacman-kde.log 2>&1; echo pacman=$?; tail -2 /tmp/pacman-kde.log; pacman -Q kwin plasma-workspace; ls /usr/share/wayland-sessions/'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'pacman -S --noconfirm --needed plasma-desktop > /tmp/pacman-kde.log 2>&1; echo pacman=$?; tail -2 /tmp/pacman-kde.log; pacman -Q kwin plasma-workspace; ls /usr/share/wayland-sessions/'
+pacman=0
+(17/18) Updating icon theme caches...
+(18/18) Updating the desktop file MIME type cache...
+kwin 6.8.4-2
+plasma-workspace 6.8.4-1
+hyprland-uwsm.desktop
+hyprland.desktop
+plasma.desktop
++ vm 'printf "[Autologin]\nUser=alice\nSession=plasma\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'printf "[Autologin]\nUser=alice\nSession=plasma\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ sleep 20
++ wait_ssh
+++ seq 1 120
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ return 0
++ sleep 60
++ vm 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do loginctl show-session $s -p Type -p Class -p Desktop -p State; done; ls -l /run/user/1000/ | grep wayland'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'loginctl list-sessions --no-legend; for s in $(loginctl list-sessions --no-legend | awk "{print \$1}"); do loginctl show-session $s -p Type -p Class -p Desktop -p State; done; ls -l /run/user/1000/ | grep wayland'
+1 1000 alice seat0 467 user          tty1 no -
+2 1000 alice -     472 manager       -    no -
+5    0 root  -     863 user          -    no -
+6    0 root  -     868 manager-early -    no -
+Desktop=KDE
+Type=wayland
+Class=user
+State=active
+Desktop=
+Type=unspecified
+Class=manager
+State=active
+Desktop=
+Type=tty
+Class=user
+State=active
+Desktop=
+Type=unspecified
+Class=manager-early
+State=active
+ls: cannot access '/run/user/1000/doc': Permission denied
+-rw-------  1 alice alice   0 Dec 18 11:03 kwin-xwayland-eis-socket.507.lock
+srwxr-xr-x  1 alice alice   0 Dec 18 11:03 wayland-1
+-rw-r-----  1 alice alice   0 Dec 18 11:03 wayland-1.lock
++ KD='sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
++ vm 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus setsid -f bash -c '\''echo $$ > /tmp/e2e/rd.pid; exec env GDK_BACKEND=wayland /opt/rd-base/usr/share/rustdesk/rustdesk'\'' > /tmp/e2e/kde-probe.log 2>&1 < /dev/null'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus setsid -f bash -c '\''echo $$ > /tmp/e2e/rd.pid; exec env GDK_BACKEND=wayland /opt/rd-base/usr/share/rustdesk/rustdesk'\'' > /tmp/e2e/kde-probe.log 2>&1 < /dev/null'
+bash: line 1: /tmp/e2e/kde-probe.log: No such file or directory
++ sleep 15
++ vm 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s RustDesk'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s RustDesk'
+{"type":"a(sssida{sv})","data":[[]]}
++ echo
+
+++ vm 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s RustDesk'
+++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /WindowsRunner org.kde.krunner1 Match s RustDesk'
+++ jq -r '.data[0][0][0]'
+++ sed 's/^[0-9]*_//'
++ id=null
++ echo uuid=null
+uuid=null
++ vm 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /KWin org.kde.KWin getWindowInfo s '\''null'\'''
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus busctl --user --json=short call org.kde.KWin /KWin org.kde.KWin getWindowInfo s '\''null'\'''
+{"type":"a{sv}","data":[{}]}
++ echo
+
++ mon 'screendump /home/runner/w/kde.ppm'
++ echo 'screendump /home/runner/w/kde.ppm'
++ socat - UNIX-CONNECT:/home/runner/w/mon.sock
++ sleep 1
++ convert /home/runner/w/kde.ppm /home/runner/w/out/shots/kde-probe.png
+++ vm cat /tmp/e2e/rd.pid
+++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 cat /tmp/e2e/rd.pid
+cat: /tmp/e2e/rd.pid: No such file or directory
++ P=
++ vm 'kill -TERM -- -; sleep 2; kill -KILL -- - 2>/dev/null; true'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'kill -TERM -- -; sleep 2; kill -KILL -- - 2>/dev/null; true'
+bash: line 1: kill: `-': not a pid or valid job spec
+exit=0 11:05:47
