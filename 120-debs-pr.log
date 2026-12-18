@@ -1,0 +1,32 @@
+2678fc963449dfd247c7963016766e86f23567a5
+bd826368564761883dfd766f2e2ee5c6bd220cc1 flutter/lib/common.dart
+725be5890ffd7fe3e1255ff38162ca4972e78950 flutter/lib/desktop/widgets/remote_toolbar.dart
+76c931618cba03608173bced937fc1a454c39e23 flutter/lib/desktop/widgets/tabbar_widget.dart
+fa4c451f6f228d286c8f684b7c58839a41b1a6dc flutter/pubspec.lock
+d50c5d10b77846225e76267d4dff0bc6ecb3c8ea flutter/pubspec.yaml
+c2efe4479e2373cea2bf070e23a95e7ce90bcd72 flutter/test/linux_compositor_maximized_test.dart
+window_manager: /home/runner/.pub-cache/git/window_manager-cf4aef0512092fad9344a27ffe1c47ad83269dfc/
+119:    if (await isMaximized()) await unmaximize();
+flutter test test/linux_compositor_maximized_test.dart: exit 1
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  flutter/build/linux/x64/release/bundle/rustdesk
+5c2215d7576da0836ce6ffadce24bcd25df640d18111bff805ce3f53c3785327  flutter/build/linux/x64/release/bundle/lib/libapp.so
+bfc16fef88f4a863f3e5b60c898f53fc88915571a68e9853e654df18ce3db0e3  /home/runner/work/_temp/debroot/usr/share/rustdesk/lib/librustdesk.so
+2678fc963449dfd247c7963016766e86f23567a5
+cd66f6228e7b2448ebf24346fec6ff72f16bd6ea flutter/lib/common.dart
+4a7fb6deabcc25951172167741821ba158d033b3 flutter/lib/desktop/widgets/remote_toolbar.dart
+fb0d12a43aab27bcd073ee323da653ee5f3372ad flutter/lib/desktop/widgets/tabbar_widget.dart
+fe64cbae6bfc92c3f3f1732d462560502ba4de4a flutter/pubspec.lock
+6f9b923d95bb1cec982d5e23b61d361dc4f77ba0 flutter/pubspec.yaml
+c2efe4479e2373cea2bf070e23a95e7ce90bcd72 flutter/test/linux_compositor_maximized_test.dart
+window_manager: /home/runner/.pub-cache/git/window_manager-07f7ab196f09978cea610e6db66508051436fdf9/
+122:    if (!Platform.isLinux && await isMaximized()) await unmaximize();
+flutter test test/linux_compositor_maximized_test.dart: exit 0
+flutter test (all): exit 0
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  flutter/build/linux/x64/release/bundle/rustdesk
+2cfdfb866e19c303d43366235f2a5063efc1937d1e8027e4f040cf95e5d95f8e  flutter/build/linux/x64/release/bundle/lib/libapp.so
+bfc16fef88f4a863f3e5b60c898f53fc88915571a68e9853e654df18ce3db0e3  /home/runner/work/_temp/debroot/usr/share/rustdesk/lib/librustdesk.so
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  /home/runner/w/rd2-base/usr/share/rustdesk/rustdesk
+5c2215d7576da0836ce6ffadce24bcd25df640d18111bff805ce3f53c3785327  /home/runner/w/rd2-base/usr/share/rustdesk/lib/libapp.so
+180b4b699b21a28e9104197cba1e7975bc5d779ee933313ee00f14a8258ff822  /home/runner/w/rd2-pr/usr/share/rustdesk/rustdesk
+2cfdfb866e19c303d43366235f2a5063efc1937d1e8027e4f040cf95e5d95f8e  /home/runner/w/rd2-pr/usr/share/rustdesk/lib/libapp.so
+exit=0 11:18:45

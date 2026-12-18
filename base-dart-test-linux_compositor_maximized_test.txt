@@ -1,0 +1,54 @@
+
+::group::❌ a window opened maximized is not unmaximized (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: not contains 'unmaximize'
+  Actual: ['waitUntilReadyToShow', 'unmaximize']
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart:41:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart line 41
+The test description was:
+  a window opened maximized is not unmaximized
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: a window opened maximized is not unmaximized
+
+::endgroup::
+::group::❌ title bar keeps the maximized look the window still reports (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _IconWidgetFinder:<Found 0 widgets with icon "IconData(U+0E607)": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart:65:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:189:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1032:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/runner/work/rustdesk/rustdesk/flutter/test/linux_compositor_maximized_test.dart line 65
+The test description was:
+  title bar keeps the maximized look the window still reports
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: title bar keeps the maximized look the window still reports
+
+::endgroup::
+
+::error::0 tests passed, 2 failed.
