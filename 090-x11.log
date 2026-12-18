@@ -1,0 +1,15 @@
+x11 base run1 step0: geometry 240,212 800x600; _NET_WM_STATE(ATOM) = 
+x11 base run1 step1: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+x11 base run1 step2: geometry 240,212 800x600; _NET_WM_STATE(ATOM) = 
+x11 base run1 step3: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+bash: line 1: kill: (-9938) - No such process
+x11 base run2 step0: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+bash: line 1: kill: (-10268) - No such process
+x11 pr-full run1 step0: geometry 240,212 800x600; _NET_WM_STATE(ATOM) = 
+x11 pr-full run1 step1: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+x11 pr-full run1 step2: geometry 240,212 800x600; _NET_WM_STATE(ATOM) = 
+x11 pr-full run1 step3: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+bash: line 1: kill: (-10461) - No such process
+x11 pr-full run2 step0: geometry 0,0 1280x1024; _NET_WM_STATE(ATOM) = _NET_WM_STATE_MAXIMIZED_VERT, _NET_WM_STATE_MAXIMIZED_HORZ
+bash: line 1: kill: (-10792) - No such process
+exit=0 11:02:22
