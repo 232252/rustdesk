@@ -1,0 +1,78 @@
+ok
+== float base main launch1
+launch1: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float base main click1 at 1558,15
+after click1: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float base main click2 at 1159,214
+after click2: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float base main click3 at 1558,15
+after click3: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float base main double-click at 800,214
+after double-click: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float base main kill1
+== float base main launch2
+launch2: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float base main kill2
+--- float base main launch1
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1598x998, 6 states
+--- float base main click1 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float base main click2 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float base main click3 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float base main double-click at 800,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float base main kill1
+--- float base main launch2
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1598x998, 6 states
+--- float base main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x6
+== float pr-full main launch1
+launch1: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr-full main click1 at 1159,214
+after click1: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float pr-full main click2 at 1558,15
+after click2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr-full main click3 at 1159,214
+after click3: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float pr-full main double-click at 800,15
+after double-click: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr-full main kill1
+== float pr-full main launch2
+launch2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float pr-full main kill2
+--- float pr-full main launch1
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float pr-full main click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float pr-full main click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float pr-full main click3 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float pr-full main double-click at 800,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float pr-full main kill1
+--- float pr-full main launch2
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float pr-full main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+exit=0 10:51:19
