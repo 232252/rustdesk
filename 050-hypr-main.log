@@ -1,0 +1,117 @@
+== tiled base main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled base main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled base main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled base main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled base main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled base main kill1
+== tiled base main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled base main kill2
+--- tiled base main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled base main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled base main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled base main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled base main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled base main kill1
+--- tiled base main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled base main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x6
+== tiled pr-dart main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-dart main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-dart main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-dart main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-dart main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-dart main kill1
+== tiled pr-dart main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-dart main kill2
+--- tiled pr-dart main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr-dart main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-dart main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-dart main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-dart main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-dart main kill1
+--- tiled pr-dart main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr-dart main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x6
+== tiled pr-full main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-full main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-full main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-full main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled pr-full main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-full main kill1
+== tiled pr-full main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled pr-full main kill2
+--- tiled pr-full main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr-full main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-full main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-full main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-full main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled pr-full main kill1
+--- tiled pr-full main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled pr-full main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+exit=0 10:45:52
