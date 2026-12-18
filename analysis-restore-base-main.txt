@@ -1,0 +1,31 @@
+--- restore base main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore base main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main close1 at 1565,35
+--- restore base main kill1
+--- restore base main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> set_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main close2 at 1565,35
+--- restore base main kill2
+
+total toplevel 34 (RustDesk): set_maximized x1
+total toplevel 34 (RustDesk): unset_maximized x6

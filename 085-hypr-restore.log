@@ -1,0 +1,239 @@
+ok
+== restore base main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore base main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore base main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore base main close1 at 1565,35
+== restore base main kill1
+bash: line 1: kill: (-6834) - No such process
+== restore base main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base main close2 at 1565,35
+== restore base main kill2
+bash: line 1: kill: (-7276) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- restore base main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore base main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main close1 at 1565,35
+--- restore base main kill1
+--- restore base main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> set_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore base main close2 at 1565,35
+--- restore base main kill2
+
+total toplevel 34 (RustDesk): set_maximized x1
+total toplevel 34 (RustDesk): unset_maximized x6
+== restore pr-dart main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-dart main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-dart main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-dart main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-dart main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-dart main close1 at 1565,35
+== restore pr-dart main kill1
+bash: line 1: kill: (-7500) - No such process
+== restore pr-dart main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-dart main close2 at 1565,35
+== restore pr-dart main kill2
+bash: line 1: kill: (-7937) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- restore pr-dart main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore pr-dart main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-dart main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-dart main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-dart main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-dart main close1 at 1565,35
+--- restore pr-dart main kill1
+--- restore pr-dart main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore pr-dart main close2 at 1565,35
+--- restore pr-dart main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x6
+== restore pr-full main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-full main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-full main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full main close1 at 1565,35
+== restore pr-full main kill1
+bash: line 1: kill: (-8162) - No such process
+== restore pr-full main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full main close2 at 1565,35
+== restore pr-full main kill2
+bash: line 1: kill: (-8597) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- restore pr-full main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore pr-full main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-full main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-full main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-full main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- restore pr-full main close1 at 1565,35
+--- restore pr-full main kill1
+--- restore pr-full main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- restore pr-full main close2 at 1565,35
+--- restore pr-full main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+== restore base file-transfer launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base file-transfer click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore base file-transfer click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base file-transfer click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore base file-transfer close1 at 1565,35
+== restore base file-transfer kill1
+bash: line 1: kill: (-8822) - No such process
+== restore base file-transfer launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore base file-transfer close2 at 1565,35
+== restore base file-transfer kill2
+bash: line 1: kill: (-9176) - No such process
+--- restore base file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore base file-transfer click1 at 1538,35
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore base file-transfer click2 at 1538,35
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore base file-transfer click3 at 1538,35
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore base file-transfer close1 at 1565,35
+--- restore base file-transfer kill1
+--- restore base file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): -> set_maximized
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): -> set_maximized
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore base file-transfer close2 at 1565,35
+--- restore base file-transfer kill2
+
+total toplevel 34 (rustdesk): unset_maximized x2
+total toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): set_maximized x2
+total toplevel 54 (10.0.2.2:21118 - File Transfer - RustDesk): unset_maximized x3
+== restore pr-full file-transfer launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full file-transfer click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-full file-transfer click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full file-transfer click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== restore pr-full file-transfer close1 at 1565,35
+== restore pr-full file-transfer kill1
+bash: line 1: kill: (-9372) - No such process
+== restore pr-full file-transfer launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== restore pr-full file-transfer close2 at 1565,35
+== restore pr-full file-transfer kill2
+bash: line 1: kill: (-9731) - No such process
+--- restore pr-full file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore pr-full file-transfer click1 at 1538,35
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore pr-full file-transfer click2 at 1538,35
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore pr-full file-transfer click3 at 1538,35
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore pr-full file-transfer close1 at 1565,35
+--- restore pr-full file-transfer kill1
+--- restore pr-full file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 51 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 51 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- restore pr-full file-transfer close2 at 1565,35
+--- restore pr-full file-transfer kill2
+
+total toplevel 45 (10.0.2.2:21118 - File Transfer - RustDesk): unset_maximized x3
+exit=0 11:00:09
