@@ -1,0 +1,19 @@
+--- kde pr file-transfer launch1
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
+    toplevel 55 (10.0.2.2:21118 - File Transfer - RustDesk): configure 0x0, 0 states
+    toplevel 55 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1300x740, 2 states
+--- kde pr file-transfer click1 at 1409,121
+    toplevel 55 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1300x740, 1 states
+--- kde pr file-transfer click2 at 1409,121
+--- kde pr file-transfer click3 at 1409,121
+--- kde pr file-transfer double-click at 800,121
+--- kde pr file-transfer close1
+--- kde pr file-transfer launch2
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
+    toplevel 51 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 0x0, 0 states
+    toplevel 51 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1300x740, 2 states
+--- kde pr file-transfer close2
+    toplevel 51 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1300x740, 1 states
+

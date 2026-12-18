@@ -1,0 +1,94 @@
+WAYLAND_DISPLAY=wayland-1
+== kde base main launch1
+kde base main launch1: 400,177 800x600 maximized=0/0
+== kde base main click1 at 1159,191
+kde base main after click1: 400,177 800x600 maximized=0/0
+== kde base main click2 at 1159,191
+kde base main after click2: 400,177 800x600 maximized=0/0
+== kde base main click3 at 1159,191
+kde base main after click3: 400,177 800x600 maximized=0/0
+== kde base main double-click at 800,191
+kde base main after double-click: 400,177 800x600 maximized=0/0
+== kde base main close1
+== kde base main launch2
+kde base main launch2: 400,177 800x600 maximized=0/0
+== kde base main close2
+--- kde base main launch1
+--- kde base main click1 at 1159,191
+--- kde base main click2 at 1159,191
+--- kde base main click3 at 1159,191
+--- kde base main double-click at 800,191
+--- kde base main close1
+--- kde base main launch2
+--- kde base main close2
+
+== kde pr main launch1
+kde pr main launch1: 400,177 800x600 maximized=0/0
+== kde pr main click1 at 1159,191
+kde pr main after click1: 400,177 800x600 maximized=0/0
+== kde pr main click2 at 1159,191
+kde pr main after click2: 400,177 800x600 maximized=0/0
+== kde pr main click3 at 1159,191
+kde pr main after click3: 400,177 800x600 maximized=0/0
+== kde pr main double-click at 800,191
+kde pr main after double-click: 400,177 800x600 maximized=0/0
+== kde pr main close1
+== kde pr main launch2
+kde pr main launch2: 400,177 800x600 maximized=0/0
+== kde pr main close2
+--- kde pr main launch1
+--- kde pr main click1 at 1159,191
+--- kde pr main click2 at 1159,191
+--- kde pr main click3 at 1159,191
+--- kde pr main double-click at 800,191
+--- kde pr main close1
+--- kde pr main launch2
+--- kde pr main close2
+
+== kde base file-transfer launch1
+kde base file-transfer launch1: 150,107 1300x740 maximized=0/0
+== kde base file-transfer click1 at 1409,121
+kde base file-transfer after click1: 150,107 1300x740 maximized=0/0
+== kde base file-transfer click2 at 1409,121
+kde base file-transfer after click2: 150,107 1300x740 maximized=0/0
+== kde base file-transfer click3 at 1409,121
+kde base file-transfer after click3: 150,107 1300x740 maximized=0/0
+== kde base file-transfer double-click at 800,121
+kde base file-transfer after double-click: 150,107 1300x740 maximized=0/0
+== kde base file-transfer close1
+== kde base file-transfer launch2
+kde base file-transfer launch2: 150,107 1300x740 maximized=0/0
+== kde base file-transfer close2
+--- kde base file-transfer launch1
+--- kde base file-transfer click1 at 1409,121
+--- kde base file-transfer click2 at 1409,121
+--- kde base file-transfer click3 at 1409,121
+--- kde base file-transfer double-click at 800,121
+--- kde base file-transfer close1
+--- kde base file-transfer launch2
+--- kde base file-transfer close2
+
+== kde pr file-transfer launch1
+kde pr file-transfer launch1: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer click1 at 1409,121
+kde pr file-transfer after click1: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer click2 at 1409,121
+kde pr file-transfer after click2: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer click3 at 1409,121
+kde pr file-transfer after click3: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer double-click at 800,121
+kde pr file-transfer after double-click: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer close1
+== kde pr file-transfer launch2
+kde pr file-transfer launch2: 150,107 1300x740 maximized=0/0
+== kde pr file-transfer close2
+--- kde pr file-transfer launch1
+--- kde pr file-transfer click1 at 1409,121
+--- kde pr file-transfer click2 at 1409,121
+--- kde pr file-transfer click3 at 1409,121
+--- kde pr file-transfer double-click at 800,121
+--- kde pr file-transfer close1
+--- kde pr file-transfer launch2
+--- kde pr file-transfer close2
+
+exit=0 11:24:34

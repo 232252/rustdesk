@@ -1,9 +1,16 @@
 --- kde base main launch1
---- kde base main click1 at -41,14
---- kde base main click2 at -41,14
---- kde base main click3 at -41,14
---- kde base main double-click at 0,14
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
+--- kde base main click1 at 1159,191
+    toplevel 34 (RustDesk): configure 800x600, 1 states
+    toplevel 34 (RustDesk): configure 800x600, 1 states
+--- kde base main click2 at 1159,191
+--- kde base main click3 at 1159,191
+--- kde base main double-click at 800,191
 --- kde base main close1
 --- kde base main launch2
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
 --- kde base main close2
+    toplevel 34 (RustDesk): configure 800x600, 1 states
 

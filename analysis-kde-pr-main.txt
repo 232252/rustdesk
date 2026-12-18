@@ -1,0 +1,15 @@
+--- kde pr main launch1
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
+--- kde pr main click1 at 1159,191
+    toplevel 34 (RustDesk): configure 800x600, 1 states
+--- kde pr main click2 at 1159,191
+--- kde pr main click3 at 1159,191
+--- kde pr main double-click at 800,191
+--- kde pr main close1
+--- kde pr main launch2
+    toplevel 34 (rustdesk): configure 0x0, 0 states
+    toplevel 34 (rustdesk): configure 800x600, 2 states
+--- kde pr main close2
+    toplevel 34 (RustDesk): configure 800x600, 1 states
+
