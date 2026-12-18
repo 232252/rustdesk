@@ -1,0 +1,24 @@
+--- float3 pr main launch1
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float3 pr main click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float3 pr main click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float3 pr main click3 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float3 pr main double-click at 800,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float3 pr main close1 at 1186,214
+--- float3 pr main kill1
+--- float3 pr main launch2
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float3 pr main close2 at 1186,214
+--- float3 pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4

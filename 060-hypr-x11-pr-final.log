@@ -1,0 +1,367 @@
++ source /home/runner/w/src/e2e/i17703/hypr/lib.sh
+++ W=/home/runner/w
+++ E=/home/runner/w/src/e2e/i17703
+++ F=/home/runner/w/src/e2e/i17703/hypr
+++ OUTD=/home/runner/w/out
+++ OSPW=e2epass1
+++ SSHO='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey'
+++ HY='H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ SW=1600
+++ SH=1000
++ source /home/runner/w/src/e2e/i17703/hypr/tests.sh
+++ X5='sudo -u alice env DISPLAY=:5 XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
+++ KD='sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=$(cd /run/user/1000 && ls -d wayland-[0-9] | head -1) DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus'
++ cd /home/runner/w
++ vm 'printf "[Autologin]\nUser=alice\nSession=hyprland\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'printf "[Autologin]\nUser=alice\nSession=hyprland\n" > /etc/sddm.conf.d/autologin.conf; systemctl reboot'
++ sleep 20
++ wait_ssh
+++ seq 1 120
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ sleep 5
++ for i in $(seq 1 120)
++ vm true
++ return 0
++ sleep 40
++ vm 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'install -d -o alice -g alice -m 700 /tmp/e2e'
++ vmcp /home/runner/w/rdpw root@127.0.0.1:/tmp/e2e/pw
++ scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -P 2222 /home/runner/w/rdpw root@127.0.0.1:/tmp/e2e/pw
++ vm 'chown alice:alice /tmp/e2e/pw; chmod 600 /tmp/e2e/pw; sha256sum /opt/rd-pr/usr/share/rustdesk/lib/libapp.so'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'chown alice:alice /tmp/e2e/pw; chmod 600 /tmp/e2e/pw; sha256sum /opt/rd-pr/usr/share/rustdesk/lib/libapp.so'
+0b8098e69d40fe3acbcaad65f16d683adf2fa0e56399c7bf1bbd4d4dd05802d0  /opt/rd-pr/usr/share/rustdesk/lib/libapp.so
++ hy hyprctl version
++ vm 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl version'
++ ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -i /home/runner/w/vmkey -p 2222 root@127.0.0.1 'H=$(ls /run/user/1000/hypr/ 2>/dev/null | head -1); sudo -u alice env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-1 HYPRLAND_INSTANCE_SIGNATURE=$H DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus hyprctl version'
++ head -1
+Hyprland 0.57.2 built from branch v0.57.2 at commit 11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947 clean (VERSION: bump to 0.57.2).
++ set +x
+ok
+== tiled3 pr main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr main close1 at 1565,35
+== tiled3 pr main kill1
+bash: line 1: kill: (-677) - No such process
+== tiled3 pr main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr main close2 at 1565,35
+== tiled3 pr main kill2
+bash: line 1: kill: (-1125) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- tiled3 pr main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled3 pr main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled3 pr main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled3 pr main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled3 pr main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1558x958, 6 states
+--- tiled3 pr main close1 at 1565,35
+--- tiled3 pr main kill1
+--- tiled3 pr main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- tiled3 pr main close2 at 1565,35
+--- tiled3 pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+== tiled3 pr file-transfer launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr file-transfer click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr file-transfer click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr file-transfer click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr file-transfer close1 at 1565,35
+== tiled3 pr file-transfer kill1
+bash: line 1: kill: (-1351) - No such process
+== tiled3 pr file-transfer launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr file-transfer close2 at 1565,35
+== tiled3 pr file-transfer kill2
+bash: line 1: kill: (-1706) - No such process
+--- tiled3 pr file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr file-transfer click1 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr file-transfer click2 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr file-transfer click3 at 1538,35
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 52 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr file-transfer close1 at 1565,35
+--- tiled3 pr file-transfer kill1
+--- tiled3 pr file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 52 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 52 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr file-transfer close2 at 1565,35
+--- tiled3 pr file-transfer kill2
+
+total toplevel 52 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): unset_maximized x3
+== tiled3 base connect launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 base connect click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 base connect click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 base connect click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 base connect close1 at 1565,35
+== tiled3 base connect kill1
+bash: line 1: kill: (-1900) - No such process
+== tiled3 base connect launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 base connect close2 at 1565,35
+== tiled3 base connect kill2
+bash: line 1: kill: (-2279) - No such process
+--- tiled3 base connect launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 base connect click1 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 base connect click2 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 base connect click3 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 base connect close1 at 1565,35
+--- tiled3 base connect kill1
+--- tiled3 base connect launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): -> set_maximized
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): -> set_maximized
+    toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 base connect close2 at 1565,35
+--- tiled3 base connect kill2
+
+total toplevel 34 (rustdesk): unset_maximized x2
+total toplevel 50 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): set_maximized x2
+total toplevel 53 (10.0.2.2:21118 - Remote Desktop - RustDesk): unset_maximized x3
+== tiled3 pr connect launch1
+launch1 windows: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr connect click1 at 1538,35
+after click1: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr connect click2 at 1538,35
+after click2: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr connect click3 at 1538,35
+after click3: [{"title":"10.0.2.2:21118 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== tiled3 pr connect close1 at 1565,35
+== tiled3 pr connect kill1
+bash: line 1: kill: (-2516) - No such process
+== tiled3 pr connect launch2
+launch2 windows: [{"title":"10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== tiled3 pr connect close2 at 1565,35
+== tiled3 pr connect kill2
+bash: line 1: kill: (-2911) - No such process
+--- tiled3 pr connect launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click1 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click2 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click3 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect close1 at 1565,35
+--- tiled3 pr connect kill1
+--- tiled3 pr connect launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect close2 at 1565,35
+--- tiled3 pr connect kill2
+
+total toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): unset_maximized x3
+ok
+== suppress3 pr main launch1
+launch1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main click1 at 1538,35
+after click1: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main click2 at 1538,35
+after click2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main click3 at 1538,35
+after click3: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main double-click at 800,35
+after double-click: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main close1 at 1565,35
+== suppress3 pr main kill1
+bash: line 1: kill: (-3152) - No such process
+== suppress3 pr main launch2
+launch2: [{"title":"RustDesk","at":[21,21],"size":[1558,958],"floating":false,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== suppress3 pr main close2 at 1565,35
+== suppress3 pr main kill2
+bash: line 1: kill: (-3587) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- suppress3 pr main launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- suppress3 pr main click1 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress3 pr main click2 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress3 pr main click3 at 1538,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress3 pr main double-click at 800,35
+    toplevel 34 (RustDesk): -> unset_maximized
+--- suppress3 pr main close1 at 1565,35
+--- suppress3 pr main kill1
+--- suppress3 pr main launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+--- suppress3 pr main close2 at 1565,35
+--- suppress3 pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+ok
+== float3 pr main launch1
+launch1: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float3 pr main click1 at 1159,214
+after click1: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float3 pr main click2 at 1558,15
+after click2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float3 pr main click3 at 1159,214
+after click3: [{"title":"RustDesk","at":[1,1],"size":[1598,998],"floating":true,"fullscreen":1,"fullscreenClient":1,"workspace":"1"}]
+== float3 pr main double-click at 800,15
+after double-click: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float3 pr main close1 at 1186,214
+== float3 pr main kill1
+bash: line 1: kill: (-3837) - No such process
+== float3 pr main launch2
+launch2: [{"title":"RustDesk","at":[400,200],"size":[800,600],"floating":true,"fullscreen":0,"fullscreenClient":0,"workspace":"1"}]
+== float3 pr main close2 at 1186,214
+== float3 pr main kill2
+bash: line 1: kill: (-4272) - No such process
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+flutter: restore lpos: 1280.0/720.0, offset:null/null, isMaximized: true, isFullscreen: false
+flutter: Saving frame: null: null/null, offset:null/null, isMaximized:true, isFullscreen:false
+--- float3 pr main launch1
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float3 pr main click1 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float3 pr main click2 at 1558,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float3 pr main click3 at 1159,214
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 1598x998, 6 states
+--- float3 pr main double-click at 800,15
+    toplevel 34 (RustDesk): -> unset_maximized
+    toplevel 34 (RustDesk): configure 800x600, 6 states
+--- float3 pr main close1 at 1186,214
+--- float3 pr main kill1
+--- float3 pr main launch2
+    toplevel 34 (rustdesk): configure 0x0, 4 states
+    toplevel 34 (rustdesk): configure 800x600, 6 states
+--- float3 pr main close2 at 1186,214
+--- float3 pr main kill2
+
+total toplevel 34 (RustDesk): unset_maximized x4
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+xprop:  unable to open display ':5'
+x11 pr run1 step0: geometry , x; 
+import: unable to open X server `:5' @ error/import.c/ImportImageCommand/349.
+convert-im6.q16: unable to open image `/home/runner/w/out/shots/x11-pr-r1-s0.png': No such file or directory @ error/blob.c/OpenBlob/2964.
+convert-im6.q16: no images defined `/home/runner/w/out/shots/x11-pr-r1-s0-corner.png' @ error/convert.c/ConvertImageCommand/3234.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+xprop:  unable to open display ':5'
+x11 pr run1 step1: geometry , x; 
+import: unable to open X server `:5' @ error/import.c/ImportImageCommand/349.
+convert-im6.q16: unable to open image `/home/runner/w/out/shots/x11-pr-r1-s1.png': No such file or directory @ error/blob.c/OpenBlob/2964.
+convert-im6.q16: no images defined `/home/runner/w/out/shots/x11-pr-r1-s1-corner.png' @ error/convert.c/ConvertImageCommand/3234.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+xprop:  unable to open display ':5'
+x11 pr run1 step2: geometry , x; 
+import: unable to open X server `:5' @ error/import.c/ImportImageCommand/349.
+convert-im6.q16: unable to open image `/home/runner/w/out/shots/x11-pr-r1-s2.png': No such file or directory @ error/blob.c/OpenBlob/2964.
+convert-im6.q16: no images defined `/home/runner/w/out/shots/x11-pr-r1-s2-corner.png' @ error/convert.c/ConvertImageCommand/3234.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+xprop:  unable to open display ':5'
+x11 pr run1 step3: geometry , x; 
+import: unable to open X server `:5' @ error/import.c/ImportImageCommand/349.
+convert-im6.q16: unable to open image `/home/runner/w/out/shots/x11-pr-r1-s3.png': No such file or directory @ error/blob.c/OpenBlob/2964.
+convert-im6.q16: no images defined `/home/runner/w/out/shots/x11-pr-r1-s3-corner.png' @ error/convert.c/ConvertImageCommand/3234.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: kill: (-4489) - No such process
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+xprop:  unable to open display ':5'
+x11 pr run2 step0: geometry , x; 
+import: unable to open X server `:5' @ error/import.c/ImportImageCommand/349.
+convert-im6.q16: unable to open image `/home/runner/w/out/shots/x11-pr-r2-s0.png': No such file or directory @ error/blob.c/OpenBlob/2964.
+convert-im6.q16: no images defined `/home/runner/w/out/shots/x11-pr-r2-s0-corner.png' @ error/convert.c/ConvertImageCommand/3234.
+Failed creating new xdo instance.
+Failed creating new xdo instance.
+grep: /home/alice/.config/rustdesk/RustDesk_local.toml: No such file or directory
+bash: line 1: kill: (-4746) - No such process
+exit=0 12:07:52

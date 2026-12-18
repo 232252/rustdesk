@@ -1,0 +1,25 @@
+--- tiled3 pr connect launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click1 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click2 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect click3 at 1538,35
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): -> unset_maximized
+    toplevel 48 (10.0.2.2:21118 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect close1 at 1565,35
+--- tiled3 pr connect kill1
+--- tiled3 pr connect launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): configure 1558x958, 6 states
+--- tiled3 pr connect close2 at 1565,35
+--- tiled3 pr connect kill2
+
+total toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - Remote Desktop - RustDesk): unset_maximized x3
