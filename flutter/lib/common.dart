@@ -3088,7 +3088,7 @@ String getWindowName({WindowType? overrideType}) {
   final name = bind.mainGetAppNameSync();
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
-      return name;
+      return bind.mainGetDisplayName();
     case WindowType.FileTransfer:
       return "File Transfer - $name";
     case WindowType.ViewCamera:
