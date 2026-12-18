@@ -26,6 +26,9 @@ import 'package:window_manager/window_manager.dart';
 
 import 'common.dart';
 import 'consts.dart';
+import 'desktop/pages/edu_lock_page.dart';
+import 'desktop/pages/edu_uninstall_page.dart';
+import 'edu_lock.dart';
 import 'mobile/pages/home_page.dart';
 import 'mobile/pages/server_page.dart';
 import 'mobile/widgets/deploy_dialog.dart';
@@ -35,6 +38,14 @@ import 'models/platform_model.dart';
 int? kWindowId;
 WindowType? kWindowType;
 late List<String> kBootArgs;
+
+/// Lock state of the local UI, created on first use so the FFI bridge is ready.
+EduLockController? _eduLockController;
+EduLockController get eduLock => _eduLockController ??= EduLockController(
+      isPasswordSet: bind.mainEduIsPasswordSet(),
+      verify: (password) async =>
+          bind.mainEduVerifyPassword(password: password),
+    );
 
 Future<void> main(List<String> args) async {
   earlyAssert();
@@ -107,6 +118,8 @@ Future<void> main(List<String> args) async {
     runConnectionManagerScreen();
   } else if (args.contains('--install')) {
     runInstallPage();
+  } else if (args.contains('--edu-uninstall')) {
+    runEduUninstallPage();
   } else {
     desktopType = DesktopType.main;
     await windowManager.ensureInitialized();
@@ -386,6 +399,20 @@ void _runApp(
   ));
 }
 
+void runEduUninstallPage() async {
+  await windowManager.ensureInitialized();
+  await initEnv(kAppTypeMain);
+  _runApp('', const EduUninstallPage(), MyTheme.currentThemeMode());
+  WindowOptions windowOptions =
+      getHiddenTitleBarWindowOptions(size: Size(480, 320), center: true);
+  windowManager.waitUntilReadyToShow(windowOptions, () async {
+    windowManager.show();
+    windowManager.focus();
+    windowManager.setOpacity(1);
+    windowManager.setAlignment(Alignment.center);
+  });
+}
+
 void runInstallPage() async {
   await windowManager.ensureInitialized();
   await initEnv(kAppTypeMain);
@@ -504,7 +531,14 @@ class _AppState extends State<App> with WidgetsBindingObserver {
           darkTheme: MyTheme.darkTheme,
           themeMode: MyTheme.currentThemeMode(),
           home: isDesktop
-              ? const DesktopTabPage()
+              ? EduGate(
+                  controller: eduLock,
+                  buildLockPage: (context, controller) => EduLockPage(
+                    controller: controller,
+                    appName: bind.mainGetDisplayName(),
+                  ),
+                  child: const DesktopTabPage(),
+                )
               : isWeb
                   ? WebHomePage()
                   : HomePage(),
