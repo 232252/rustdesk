@@ -1818,6 +1818,20 @@ class RustdeskImpl {
     throw UnimplementedError("mainSetUnlockPin");
   }
 
+  bool mainEduIsPasswordSet({dynamic hint}) => false;
+
+  bool mainEduVerifyPassword({required String password, dynamic hint}) => false;
+
+  String mainEduSetPassword({required String password, dynamic hint}) => '';
+
+  Future<void> mainEduStageInstallPassword(
+      {required String password, dynamic hint}) async {}
+
+  String mainEduUninstall({required String password, dynamic hint}) =>
+      'Not supported on the web client';
+
+  String mainGetDisplayName({dynamic hint}) => mainGetAppNameSync();
+
   bool sessionGetEnableTrustedDevices(
       {required UuidValue sessionId, dynamic hint}) {
     return js.context.callMethod('getByName', ['enable_trusted_devices']) ==
