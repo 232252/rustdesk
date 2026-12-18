@@ -1,0 +1,33 @@
+--- tiled base file-transfer launch1
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled base file-transfer click1 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled base file-transfer click2 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled base file-transfer click3 at 1538,35
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): -> unset_maximized
+    toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled base file-transfer kill1
+--- tiled base file-transfer launch2
+    toplevel 34 (rustdesk): configure 1600x1000, 4 states
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 34 (rustdesk): -> unset_maximized
+    toplevel 34 (rustdesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1600x1000, 4 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): -> set_maximized
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): -> set_maximized
+    toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): configure 1558x958, 6 states
+--- tiled base file-transfer kill2
+
+total toplevel 34 (rustdesk): unset_maximized x2
+total toplevel 48 (10.0.2.2:21118@runnervmdxvd2 - File Transfer - RustDesk): set_maximized x2
+total toplevel 53 (10.0.2.2:21118 - File Transfer - RustDesk): unset_maximized x3
