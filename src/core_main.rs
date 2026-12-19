@@ -249,8 +249,10 @@ pub fn core_main() -> Option<CoreMainAction> {
             if args[0] == "--uninstall" {
                 // The local user must not be able to remove the client without the
                 // administrator password; the UI collects it and then calls us again.
+                // Education edition always goes through the password page, even when
+                // the password is missing (missing password is reported as an error there).
                 #[cfg(feature = "flutter")]
-                if crate::edu::is_admin_password_set() {
+                if crate::edu::is_admin_password_set() || crate::edu::is_edu_build() {
                     let mut ui_args = flutter_args.clone();
                     ui_args.push("--edu-uninstall".to_owned());
                     return Some(CoreMainAction::StartUi(ui_args));
@@ -260,6 +262,10 @@ pub fn core_main() -> Option<CoreMainAction> {
                 }
                 return None;
             } else if args[0] == "--update" {
+                if crate::edu::is_edu_build() {
+                    log::info!("Updates are disabled on the education edition");
+                    return None;
+                }
                 // The elevated updater cannot delete its running verified copy.
                 if let Err(err) = platform::schedule_current_verified_update_file_cleanup() {
                     log::warn!("Failed to schedule verified update file cleanup: {}", err);
@@ -296,12 +302,24 @@ pub fn core_main() -> Option<CoreMainAction> {
                 }
                 return None;
             } else if args[0] == "--before-uninstall" {
+                if crate::edu::is_edu_build() {
+                    println!("Service removal requires administrator password verification");
+                    return None;
+                }
                 if let Err(err) = platform::run_before_uninstall() {
                     log::error!("Failed to before-uninstall: {}", err);
                 }
                 return None;
             } else if args[0] == "--silent-install" {
                 if config::is_disable_installation() {
+                    return None;
+                }
+                if crate::edu::is_edu_build() && !crate::edu::is_admin_password_set() {
+                    println!("Education edition requires interactive installation to set the administrator password");
+                    return None;
+                }
+                if crate::edu::is_edu_build() && crate::edu::upgrade_needs_repair().is_some() {
+                    println!("Education edition service is not ready; run the interactive installer to repair it");
                     return None;
                 }
                 let (printer_override, debug) = parse_silent_install_args(&args);
@@ -321,6 +339,27 @@ pub fn core_main() -> Option<CoreMainAction> {
                     .duration(Duration::Short)
                     .show()
                     .ok();
+                return None;
+            } else if args[0] == "--edu-check-ready" {
+                match platform::windows::check_edu_service_ready() {
+                    Ok(()) => std::process::exit(0),
+                    Err(err) => {
+                        eprintln!("Education edition is not ready: {err:#}");
+                        std::process::exit(1);
+                    }
+                }
+            } else if args[0] == "--edu-provision" {
+                if args.len() != 2 {
+                    eprintln!("Usage: --edu-provision <protected-file>");
+                    std::process::exit(2);
+                }
+                match platform::windows::edu_provision_from_file(&args[1]) {
+                    Ok(()) => {}
+                    Err(err) => {
+                        eprintln!("Failed to provision education edition: {err:#}");
+                        std::process::exit(1);
+                    }
+                }
                 return None;
             } else if args[0] == "--uninstall-cert" {
                 #[cfg(windows)]
@@ -391,11 +430,18 @@ pub fn core_main() -> Option<CoreMainAction> {
             return None;
         } else if args[0] == "--install-service" {
             log::info!("start --install-service");
+            #[cfg(windows)]
+            {
+                if crate::edu::is_edu_build() && crate::platform::is_installed() {
+                    println!("Service is protected on the education edition");
+                    return None;
+                }
+            }
             crate::platform::install_service();
             return None;
         } else if args[0] == "--uninstall-service" {
             log::info!("start --uninstall-service");
-            if crate::edu::is_admin_password_set() && !crate::edu::uninstall_token_present() {
+            if crate::edu::is_edu_build() {
                 println!("Administrator password required!");
                 return None;
             }
@@ -446,6 +492,10 @@ pub fn core_main() -> Option<CoreMainAction> {
             }
             return None;
         } else if args[0] == "--password" {
+            if crate::edu::is_edu_build() {
+                println!("Changing the permanent password is disabled on the education edition");
+                return None;
+            }
             if is_cli_setting_change_disabled() {
                 println!("Settings are disabled!");
                 return None;
@@ -535,6 +585,13 @@ pub fn core_main() -> Option<CoreMainAction> {
             }
             return None;
         } else if args[0] == "--option" {
+            if crate::edu::is_edu_build()
+                && args.len() >= 3
+                && !crate::edu::allows_option_change(&args[1], &args[2])
+            {
+                println!("Option is fixed by the education edition");
+                return None;
+            }
             if is_cli_setting_change_disabled() {
                 println!("Settings are disabled!");
                 return None;

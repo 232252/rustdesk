@@ -3236,6 +3236,12 @@ impl Connection<'_> {
                         return keep_alive;
                     }
                 }
+                if crate::edu::is_edu_build() {
+                    // No click approval ever shows on the education edition, so an
+                    // empty password is rejected instead of waiting for approval.
+                    self.send_login_error(crate::client::LOGIN_MSG_PASSWORD_WRONG)
+                        .await;
+                }
                 self.try_start_cm(lr.my_id, lr.my_name, false);
             } else {
                 let (failure, res) = self.check_failure(0).await;

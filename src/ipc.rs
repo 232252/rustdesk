@@ -1031,7 +1031,9 @@ async fn handle(data: Data, stream: &mut Connection) {
                         None
                     };
                 } else if name == "hide_cm" {
-                    value = if crate::hbbs_http::sync::is_pro() || crate::common::is_custom_client()
+                    value = if crate::hbbs_http::sync::is_pro()
+                        || crate::common::is_custom_client()
+                        || crate::edu::is_edu_build()
                     {
                         Some(hbb_common::password_security::hide_cm().to_string())
                     } else {
@@ -1062,6 +1064,9 @@ async fn handle(data: Data, stream: &mut Connection) {
                 } else if name == "permanent-password" {
                     if Config::is_disable_change_permanent_password() {
                         log::warn!("Changing permanent password is disabled");
+                        updated = false;
+                    } else if crate::edu::is_edu_build() && value.is_empty() {
+                        log::warn!("Clearing the permanent password is disabled on the education edition");
                         updated = false;
                     } else {
                         let affected = crate::trusted_devices::config::changes_password(&value);
@@ -1117,7 +1122,10 @@ async fn handle(data: Data, stream: &mut Connection) {
                 remove_preserved_keys(&mut v);
                 allow_err!(stream.send(&Data::Options(Some(v))).await);
             }
-            Some(value) => {
+            Some(mut value) => {
+                if crate::edu::is_edu_build() {
+                    crate::edu::filter_protected_options(&mut value);
+                }
                 let _chk = CheckIfRestart::new();
                 let _nat = CheckTestNatType::new();
                 if let Some(v) = value.get("privacy-mode-impl-key") {

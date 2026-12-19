@@ -10,10 +10,15 @@ class EduLockPage extends StatefulWidget {
     super.key,
     required this.controller,
     required this.appName,
+    this.notice,
   });
 
   final EduLockController controller;
   final String appName;
+
+  /// Shown above the password field, e.g. when the service password is missing
+  /// and the installer must repair the installation first.
+  final String? notice;
 
   @override
   State<EduLockPage> createState() => _EduLockPageState();
@@ -50,6 +55,7 @@ class _EduLockPageState extends State<EduLockPage> {
 
   @override
   Widget build(BuildContext context) {
+    final notice = widget.notice;
     return Scaffold(
       body: Center(
         child: Card(
@@ -69,6 +75,14 @@ class _EduLockPageState extends State<EduLockPage> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 8),
+                if (notice != null && notice.isNotEmpty) ...[
+                  Text(
+                    notice,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 const Text(
                   '请输入管理密码',
                   textAlign: TextAlign.center,

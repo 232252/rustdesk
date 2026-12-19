@@ -1025,6 +1025,9 @@ pub fn main_get_error() -> String {
 }
 
 pub fn main_set_option(key: String, value: String) -> hbb_common::anyhow::Result<()> {
+    if crate::edu::is_edu_build() && crate::edu::reject_protected_option(&key, &value) {
+        return Ok(());
+    }
     if key == "2fa"
         || key == keys::OPTION_ENABLE_TRUSTED_DEVICES
         || key == keys::OPTION_TRUSTED_DEVICE_EXPIRATION
@@ -1101,6 +1104,9 @@ pub fn main_get_options_sync() -> SyncReturn<String> {
 
 pub fn main_set_options(json: String) -> hbb_common::anyhow::Result<()> {
     let mut map: HashMap<String, String> = serde_json::from_str(&json).unwrap_or(HashMap::new());
+    if crate::edu::is_edu_build() {
+        crate::edu::filter_protected_options(&mut map);
+    }
     #[cfg(target_os = "android")]
     {
         let allow_perm_change_in_accept_window = config::option2bool(
@@ -1845,6 +1851,55 @@ pub fn main_set_permanent_password_with_result(password: String) -> bool {
     ui_interface::set_permanent_password_with_result(password)
 }
 
+pub fn main_can_exit_app() -> SyncReturn<bool> {
+    SyncReturn(crate::edu::can_exit_app())
+}
+
+pub fn main_edu_set_ui_unlocked(unlocked: bool) {
+    crate::edu::set_ui_unlocked(unlocked);
+}
+
+pub fn main_edu_needs_repair() -> SyncReturn<String> {
+    if !crate::edu::is_edu_build() {
+        return SyncReturn(String::default());
+    }
+    SyncReturn(crate::edu::ui_ready_requirement().unwrap_or_default())
+}
+
+pub fn main_edu_service_ready() -> SyncReturn<bool> {
+    SyncReturn(crate::edu::service_ready())
+}
+
+pub fn main_edu_is_edu_build() -> SyncReturn<bool> {
+    SyncReturn(crate::edu::is_edu_build())
+}
+
+pub fn main_edu_is_ui_unlocked() -> SyncReturn<bool> {
+    SyncReturn(crate::edu::is_ui_unlocked())
+}
+
+pub fn main_edu_lock_ui() {
+    crate::edu::set_ui_unlocked(false);
+}
+
+pub fn main_edu_ui_ready_requirement() -> SyncReturn<String> {
+    SyncReturn(crate::edu::ui_ready_requirement().unwrap_or_default())
+}
+
+pub fn main_edu_verify_existing_password(password: String) -> SyncReturn<bool> {
+    SyncReturn(crate::edu::verify_admin_password(&password))
+}
+
+pub fn main_edu_repair_install(password: String) -> SyncReturn<String> {
+    if !crate::edu::verify_admin_password(&password) {
+        return SyncReturn("管理密码错误".to_owned());
+    }
+    // Pass the existing password through to the same staged-provision path as a
+    // fresh install so a broken/missing service password is repaired.
+    crate::edu::stage_install_password(&password);
+    SyncReturn(String::default())
+}
+
 pub fn main_get_fingerprint() -> String {
     get_fingerprint()
 }
@@ -2242,6 +2297,13 @@ pub fn main_edu_verify_password(password: String) -> SyncReturn<bool> {
     SyncReturn(crate::edu::verify_admin_password(&password))
 }
 
+pub fn main_edu_validate_password(password: String) -> SyncReturn<String> {
+    match crate::edu::validate_password_input(&password) {
+        Ok(()) => SyncReturn(String::default()),
+        Err(err) => SyncReturn(err.to_string()),
+    }
+}
+
 pub fn main_edu_set_password(password: String) -> SyncReturn<String> {
     match crate::edu::set_admin_password(&password) {
         Ok(()) => SyncReturn(String::default()),
@@ -2254,10 +2316,7 @@ pub fn main_edu_stage_install_password(password: String) {
 }
 
 pub fn main_edu_uninstall(password: String) -> SyncReturn<String> {
-    if crate::edu::is_admin_password_set() && !crate::edu::verify_admin_password(&password) {
-        return SyncReturn("Wrong password".to_owned());
-    }
-    match crate::edu::uninstall() {
+    match crate::edu::uninstall_with_password(&password) {
         Ok(()) => SyncReturn(String::default()),
         Err(err) => SyncReturn(err.to_string()),
     }
@@ -2479,6 +2538,9 @@ pub fn main_get_new_version() -> SyncReturn<String> {
 }
 
 pub fn main_update_me() -> SyncReturn<bool> {
+    if crate::edu::is_edu_build() {
+        return SyncReturn(false);
+    }
     update_me("".to_owned());
     SyncReturn(true)
 }
@@ -2513,6 +2575,10 @@ pub fn install_run_without_install() {
 
 pub fn install_install_me(options: String, path: String) {
     install_me(options, path, false, false);
+}
+
+pub fn install_install_me_result(options: String, path: String) -> String {
+    ui_interface::install_me_result(options, path)
 }
 
 pub fn install_install_path() -> SyncReturn<String> {

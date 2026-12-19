@@ -91,8 +91,9 @@ use windows::Win32::{
 use windows_service::{
     define_windows_service,
     service::{
-        ServiceAccess, ServiceControl, ServiceControlAccept, ServiceExitCode, ServiceState,
-        ServiceStatus, ServiceType,
+        ServiceAccess, ServiceAction, ServiceActionType, ServiceControl, ServiceControlAccept,
+        ServiceExitCode, ServiceFailureActions, ServiceFailureResetPeriod, ServiceStartType,
+        ServiceState, ServiceStatus, ServiceType,
     },
     service_control_handler::{self, ServiceControlHandlerResult},
     service_manager::{ServiceManager, ServiceManagerAccess},
@@ -1805,6 +1806,69 @@ copy /Y \"{tmp_path}\\{app_name} Tray.lnk\" \"%PROGRAMDATA%\\Microsoft\\Windows\
         &exe,
         true,
     )?;
+    // Education edition: the password never enters the script or the command line;
+    // it is staged into a protected file in the handoff directory and consumed by the
+    // elevated `--edu-provision` step after the service is started.
+    let rename_exe = rename_exe_cmd(&src_exe, &path)?;
+    let edu_provision = if crate::edu::is_edu_build() {
+        if silent {
+            if !crate::edu::is_admin_password_set() {
+                bail!("Education edition requires interactive installation to set the administrator password");
+            }
+            if let Some(reason) = crate::edu::upgrade_needs_repair() {
+                bail!("Education edition service is not ready ({reason}); run the interactive installer to repair it");
+            }
+        }
+        Some(crate::edu::take_staged_install_password())
+    } else {
+        None
+    };
+    let provision_step = match edu_provision.as_ref().map(|p| p.as_deref()) {
+        Some(Some(password)) => {
+            let file_existed_before = crate::edu::is_admin_password_set();
+            if !file_existed_before {
+                crate::edu::validate_password_input(password)?;
+            }
+            let payload = serde_json::json!({
+                "password": password,
+                "existed_before": file_existed_before,
+            })
+            .to_string();
+            let file = crate::platform::windows::installer_files::ProtectedInstallFile::new(
+                &installer_handoff::directory::path()?.with_extension("tmp"),
+                payload.as_bytes(),
+            )?;
+            let command = format!(
+                "if not exist \"{exe}\" exit /b 21\r\n\"{exe}\" --edu-provision \"{file_path}\"\r\nif not \"%errorlevel%\"==\"0\" exit /b %errorlevel%",
+                file_path = installer_shell::path_for_cmd_environment(file.path())?,
+            );
+            (Some(command), Some(file))
+        }
+        Some(None) => {
+            if !crate::edu::is_admin_password_set() {
+                bail!("Education edition requires an administrator password; use the interactive installer");
+            }
+            if let Some(reason) = crate::edu::upgrade_needs_repair() {
+                bail!("Education edition service is not ready ({reason}); use the interactive installer to verify the password and repair it");
+            }
+            (None, None)
+        }
+        None => (None, None),
+    };
+    let (provision_step, provision_file) = provision_step;
+    let provision_step = provision_step.unwrap_or_default();
+    let exe_ready_check = if crate::edu::is_edu_build() {
+        format!("if not exist \"{exe}\" exit /b 20")
+    } else {
+        String::new()
+    };
+    let edu_failure_actions = if crate::edu::is_edu_build() {
+        format!(
+            "sc failure {app_name} reset= 86400 actions= restart/5000/restart/10000/restart/30000\r\nsc failureflag {app_name} 1"
+        )
+    } else {
+        String::new()
+    };
     // Remember to check if `update_me` need to be changed if changing the `cmds`.
     // No need to merge the existing dup code, because the code in these two functions are too critical.
     // New code should be written in a common function.
@@ -1814,6 +1878,8 @@ copy /Y \"{tmp_path}\\{app_name} Tray.lnk\" \"%PROGRAMDATA%\\Microsoft\\Windows\
 chcp 65001
 md \"{path}\"
 {copy_exe}
+{rename_exe}
+{exe_ready_check}
 reg add {subkey} /f
 reg add {subkey} /f /v DisplayIcon /t REG_SZ /d \"{display_icon}\"
 reg add {subkey} /f /v DisplayName /t REG_SZ /d \"{app_name}\"
@@ -1836,8 +1902,12 @@ copy /Y \"{tmp_path}\\Uninstall {app_name}.lnk\" \"{path}\\\"
 {dels}
 {import_config}
 {after_install}
+{edu_failure_actions}
+{provision_step}
 {sleep}
     ",
+        edu_failure_actions = edu_failure_actions,
+        provision_step = provision_step,
         display_icon = shortcut_icon_location.as_deref().unwrap_or(exe.as_str()),
         nested_exe = escape_nested_cmd_ampersands(&exe),
         version = crate::VERSION.replace("-", "."),
@@ -1847,28 +1917,18 @@ copy /Y \"{tmp_path}\\Uninstall {app_name}.lnk\" \"{path}\\\"
         copy_exe = copy_exe_cmd(&src_exe, &exe, &path)?,
         import_config = get_import_config(&exe),
     );
-    // The service must know the password before it starts approving connections, and
-    // this password is also the only way to remove this copy later.
-    let staged_password = crate::edu::take_staged_install_password();
-    if let Some(password) = staged_password.as_deref() {
-        crate::edu::set_admin_password(password)?;
+    let mut files = vec![mk_shortcut_file, uninstall_shortcut_file, tray_shortcut_file];
+    if let Some(file) = provision_file {
+        files.push(file);
     }
-    if let Err(err) = run_cmds(
+    run_cmds(
         InstallCommands {
             script: cmds,
-            files: vec![mk_shortcut_file, uninstall_shortcut_file, tray_shortcut_file],
+            files,
         },
         debug,
         "install",
-    ) {
-        if staged_password.is_some() {
-            let _ = crate::edu::clear_admin_password();
-        }
-        return Err(err);
-    }
-    if let Some(password) = staged_password {
-        crate::edu::apply_connection_password(&password);
-    }
+    )?;
     run_after_run_cmds(silent);
     Ok(())
 }
@@ -1979,7 +2039,14 @@ pub fn uninstall_me(kill_self: bool) -> ResultType<()> {
             }
         }
     }
-    run_cmds(get_uninstall(kill_self, true)?, true, "uninstall")
+    let mut script = get_uninstall(kill_self, true)?;
+    if crate::edu::is_edu_build() {
+        // Remove the administrator password values so a reinstall asks for a new password.
+        script.push_str(
+            "\nreg delete \"HKLM\\SOFTWARE\\EduMedia\" /v EduAdminSalt /f\nreg delete \"HKLM\\SOFTWARE\\EduMedia\" /v EduAdminHash /f\n",
+        );
+    }
+    run_cmds(script, true, "uninstall")
 }
 
 fn write_vbs(cmds: String, tip: &str) -> ResultType<PathBuf> {
@@ -3404,6 +3471,10 @@ pub fn try_lock_tray_single_instance() -> bool {
 /// Returns `true` on failure or cancellation so the caller keeps running.
 /// Successful removal exits this process instead of returning.
 pub fn uninstall_service(show_new_window: bool, _: bool) -> bool {
+    if crate::edu::is_edu_build() {
+        log::warn!("Blocked external service removal on the education edition");
+        return true;
+    }
     log::info!("Uninstalling service...");
     if is_self_service_running() {
         // UI/tray/CLI callers are synchronous. Refresh the file before killing its source.
@@ -4365,6 +4436,189 @@ fn get_uninstall_amyuni_idd() -> String {
 #[inline]
 pub fn is_self_service_running() -> bool {
     is_service_running(&crate::get_app_name())
+}
+
+
+/// Education-edition helpers: keep all machine-specific checks in one place.
+pub fn edu_is_elevated() -> bool {
+    is_root() || is_elevated(None).unwrap_or(false)
+}
+
+/// Reads the service state, config and installation path for the education edition.
+pub fn check_edu_service_ready() -> ResultType<()> {
+    if !crate::edu::is_edu_build() {
+        return Ok(());
+    }
+    let (_, path, _, exe) = get_install_info();
+    if !Path::new(&exe).is_file() {
+        bail!("EduMedia.exe is missing at {exe}");
+    }
+    let service_name = crate::get_app_name();
+    let manager = ServiceManager::local_computer(None::<&str>, ServiceManagerAccess::CONNECT)
+        .map_err(|err| anyhow!("Failed to open service manager: {err:?}"))?;
+    let service = manager
+        .open_service(
+            &service_name,
+            ServiceAccess::QUERY_STATUS | ServiceAccess::QUERY_CONFIG,
+        )
+        .map_err(|err| anyhow!("Service {service_name} is not installed: {err:?}"))?;
+    let config = service
+        .query_config()
+        .map_err(|err| anyhow!("Failed to query service config: {err:?}"))?;
+    if config.start_type != ServiceStartType::AutoStart {
+        bail!("Service {service_name} is not set to automatic start");
+    }
+    let executable = config.executable_path.to_string_lossy();
+    let expected_exe = format!("\\\"{exe}\\\" --service");
+    if !executable.eq_ignore_ascii_case(&expected_exe) {
+        bail!(
+            "Service {service_name} points to a different executable: {executable}"
+        );
+    }
+    let status = service
+        .query_status()
+        .map_err(|err| anyhow!("Failed to query service status: {err:?}"))?;
+    if status.current_state != ServiceState::Running {
+        bail!("Service {service_name} is not running");
+    }
+    let current = std::env::current_exe().ok();
+    let same_exe = current.as_deref().is_some_and(|current| {
+        fs::canonicalize(current)
+            .ok()
+            .zip(fs::canonicalize(&exe).ok())
+            .is_some_and(|(a, b)| {
+                a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy())
+            })
+    });
+    if same_exe {
+        if !crate::ipc::is_permanent_password_set() {
+            bail!("服务密码未就绪，请使用安装器修复安装");
+        }
+    } else {
+        // The installer runs from an extracted temporary executable whose path the
+        // installed server does not accept on IPC. Ask the installed executable to
+        // perform the password readiness query instead.
+        use std::process::{Command, Stdio};
+        use std::time::Instant;
+        let mut child = Command::new(&exe)
+            .arg("--edu-check-ready")
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .map_err(|err| anyhow!("Failed to run {exe} --edu-check-ready: {err}"))?;
+        let started = Instant::now();
+        loop {
+            match child.try_wait() {
+                Ok(Some(status)) => {
+                    if !status.success() {
+                        bail!("服务密码未就绪，请使用安装器修复安装");
+                    }
+                    break;
+                }
+                Ok(None) if started.elapsed() < Duration::from_secs(15) => {
+                    std::thread::sleep(Duration::from_millis(50));
+                }
+                Ok(None) => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    bail!("服务就绪检查超时，请使用安装器修复安装");
+                }
+                Err(err) => {
+                    bail!("Failed to wait for --edu-check-ready: {err}");
+                }
+            }
+        }
+    }
+    let _ = path;
+    Ok(())
+}
+
+pub fn edu_service_ready() -> bool {
+    if !crate::edu::is_edu_build() {
+        return true;
+    }
+    check_edu_service_ready().is_ok()
+}
+
+/// Applies failure-restart actions to an installed service. Returns false when
+/// the service does not exist or cannot be reconfigured.
+fn apply_service_failure_actions(service: &windows_service::service::Service) -> bool {
+    let actions = Some(vec![
+        ServiceAction {
+            action_type: ServiceActionType::Restart,
+            delay: Duration::from_secs(5),
+        },
+        ServiceAction {
+            action_type: ServiceActionType::Restart,
+            delay: Duration::from_secs(10),
+        },
+        ServiceAction {
+            action_type: ServiceActionType::Restart,
+            delay: Duration::from_secs(30),
+        },
+    ]);
+    let failure = ServiceFailureActions {
+        reset_period: ServiceFailureResetPeriod::After(Duration::from_secs(86400)),
+        reboot_msg: None,
+        command: None,
+        actions,
+    };
+    if let Err(err) = service.update_failure_actions(failure) {
+        log::warn!("Failed to configure service failure actions: {err:?}");
+        return false;
+    }
+    if let Err(err) = service.set_failure_actions_on_non_crash_failures(true) {
+        log::warn!("Failed to enable failure actions on non-crash failures: {err:?}");
+    }
+    true
+}
+
+/// Called by `--edu-provision <file>` in the elevated install script.
+pub fn edu_provision_from_file(path: &str) -> ResultType<()> {
+    if !crate::edu::is_edu_build() {
+        bail!("Only the education edition supports --edu-provision");
+    }
+    if !edu_is_elevated() {
+        bail!("Provisioning requires administrator privileges");
+    }
+    let data = std::fs::read(path)?;
+    let value: serde_json::Value = serde_json::from_slice(&data)
+        .map_err(|err| anyhow!("Failed to parse provision file: {err}"))?;
+    let password = value
+        .get("password")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| anyhow!("Provision file has no password"))?;
+    let existed_before = value
+        .get("existed_before")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    crate::edu::provision_install(password, existed_before)?;
+    let _ = std::fs::remove_file(path);
+    Ok(())
+}
+
+/// Applies failure actions to the currently installed service after installation.
+pub fn edu_configure_service_failure_actions() {
+    if !crate::edu::is_edu_build() {
+        return;
+    }
+    let service_name = crate::get_app_name();
+    let Ok(manager) = ServiceManager::local_computer(None::<&str>, ServiceManagerAccess::CONNECT)
+    else {
+        log::warn!("Failed to open service manager for failure actions");
+        return;
+    };
+    let Ok(service) = manager.open_service(
+        &service_name,
+        ServiceAccess::CHANGE_CONFIG | ServiceAccess::QUERY_CONFIG,
+    ) else {
+        log::warn!("Failed to open service {service_name} for failure actions");
+        return;
+    };
+    if apply_service_failure_actions(&service) {
+        log::info!("Configured service failure actions for {service_name}");
+    }
 }
 
 pub fn is_service_running(service_name: &str) -> bool {

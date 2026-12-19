@@ -49,22 +49,33 @@ powershell -ExecutionPolicy Bypass -File .\edu-build\build-edu.ps1
 ## 3. 安装与验收
 
 1. 双击 `EduMedia-<版本>-install.exe`；
-2. 安装页要求**设置管理密码**（≥4 位，输入两次）——这个密码同时用于：解锁本机界面、卸载、远程连接；
+2. 安装页要求**设置管理密码**（≥6 位，不自动去空格，输入两次）——这个密码同时用于：解锁本机界面、卸载、远程连接；
+   升级安装保留现有密码；若服务密码缺失，安装页要求输入现有管理密码做修复安装；
 3. 装完检查：
-   - `C:\Program Files\EduMedia\` 存在，服务名 `EduMedia` 处于运行状态（`sc query EduMedia`）；
-   - **没有托盘图标**；
+   - `C:\Program Files\EduMedia\EduMedia.exe` 存在（安装脚本会断言该文件存在）；
+   - 服务名 `EduMedia` 存在、启动类型为自动、当前 Running、二进制路径指向 `EduMedia.exe`（`sc qc EduMedia` / `sc query EduMedia`）；
+   - 快捷方式、`UninstallString`、登录启动项 `ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\EduMedia Tray.lnk` 均指向 `EduMedia.exe`；
+   - `HKLM\SOFTWARE\EduMedia` 存在 64 位视图的 `EduAdminSalt`/`EduAdminHash`（只检查存在，不读取/打印内容）；
+   - **没有托盘图标**（`hide-tray=Y`）；
    - 双击桌面/开始菜单图标 → 直接是中文密码界面；输错停在原地，输对进入主界面；
-   - 设置页里**没有**“停止服务”开关；
-   - “应用和功能”里点卸载 → 先弹密码页，密码错则无法卸载；
-   - 另一台机器用*该密码*连接本机 → 本机全程无任何窗口/托盘变化，画面正常；断开后服务仍在。
+   - 关闭主窗口后进程仍驻留，再次打开仍是密码界面；
+   - 锁定状态下点退出按钮/托盘退出 → 不退出并显示密码界面；解锁后可退出；
+   - 设置页里**没有**“停止服务”开关；界面中审批模式、验证方式、隐藏连接管理器等固定不可改；
+   - “应用和功能”里点卸载 → 先弹密码页，密码错则无法卸载；直接运行 `EduMedia.exe --uninstall-service` 必须失败且服务保持 Running；
+   - 卸载成功后 `HKLM\SOFTWARE\EduMedia` 密码值、服务、目录、开始菜单项均被清理；
+   - 另一台机器用*该密码*连接本机 → 本机全程无任何窗口/托盘变化，画面正常；断开后服务仍在；
+   - 同一台/另一台用错误密码或空密码连接 → 连接被拒绝，本机无接受窗口、无 CM 窗口；
+   - 结束服务进程或重启服务 → 服务自动恢复运行（失败恢复动作 5s/10s/30s 重启，60s 后重置计数）。
 
 ## 4. 实现要点（排查时看这里）
 
-- 身份与强制项在 `src/edu.rs`：应用名 `EduMedia`、`hide-tray`、`hide-stop-service`、`approve-mode=password`；
-- 密码存 `HKLM\SOFTWARE\EduMedia`（salt + SHA-256，普通账号改不了）；安装页通过进程内暂存交给 `install_me`，不进命令行；
-- 卸载拦截在 `src/core_main.rs`：`--uninstall` 转成 `--edu-uninstall` 走 Flutter 密码页；`--uninstall-service` 需要内部令牌；
-- 界面锁在 `flutter/lib/edu_lock.dart` + `edu_lock_page.dart`，挂在 `main.dart` 的 `home` 外层；
-- 远程连接用同一密码做永久密码，靠 IPC 设置并重试（10×3s），失败会记 `log::warn`，此时可在解锁后到设置页手动补设一次。
+- 身份与强制项在 `src/edu.rs`：应用名 `EduMedia`、`hide-tray`、`hide-stop-service` 写入 `BUILTIN_SETTINGS`，`approve-mode=password`、`verification-method=use-permanent-password`、`allow-hide-cm=Y`、`enable-check-update=N`、`allow-auto-update=N` 写入最高优先级 `OVERWRITE_SETTINGS`（`Config::get_option` 先看它，且 `is_option_fixed` 因它显示为固定）；`stop-service`/强制项在 `ui_interface`、`flutter_ffi`、`ipc`、CLI 都被拦截；
+- 密码存 `HKLM\SOFTWARE\EduMedia`（salt + SHA-256，普通账号改不了）；安装页通过进程内暂存 -> 受保护文件（`ProtectedInstallFile`）-> 提权脚本中的 `EduMedia.exe --edu-provision <file>` 写入（仅提权进程运行）；不进入命令行明文/日志；
+- 安装脚本在 XCOPY 后执行 `move /Y rustdesk.exe EduMedia.exe` 并断言 `EduMedia.exe` 存在，否则非零退出；服务创建保持自动启动并写入失败重启动作（Rust 侧 `edu_configure_service_failure_actions` + runner `ConfigureServiceFailureActions`）；
+- `--edu-provision` 写注册表后通过 IPC `set_permanent_password_with_ack` 重试最多 30s，并等待 `check_edu_service_ready`（exe、服务自动启动、Running、服务密码查询为已设置）通过；失败回滚首次安装写入的密码值；
+- 卸载拦截在 `src/core_main.rs`：`--uninstall` 始终转成 `--edu-uninstall` 走 Flutter 密码页；密码缺失/错误不卸载；`--uninstall-service`、`--before-uninstall`、`--install-service` 对已安装环境直接拒绝；卸载脚本清理 `HKLM\SOFTWARE\EduMedia` 的密码值；
+- 界面锁在 `flutter/lib/edu_lock.dart` + `edu_lock_page.dart`：主窗口、`--cm`、多窗口根均包 `EduGate`；关闭/隐藏主窗口时 `eduRelock()` 重锁并通知 Rust 内存状态 `UI_UNLOCKED=false`；退出路径（退出按钮、托盘退出/活动窗口清空、URL close）经 `eduCanExit()` 检查，锁定状态拒绝退出并显示锁页；
+- 服务密码就绪缺失时界面保持锁定并显示“服务密码未就绪，请使用安装器修复安装”提示。
 
 ## 5. 已知限制
 

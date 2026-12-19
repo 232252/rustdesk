@@ -2878,6 +2878,11 @@ Future<void> onActiveWindowChanged() async {
   print(
       "[MultiWindowHandler] active window changed: ${rustDeskWinManager.getActiveWindows()}");
   if (rustDeskWinManager.getActiveWindows().isEmpty) {
+    if (isEduBuild) {
+      // Closing the window only hides it and locks the UI; it never exits.
+      eduRelock();
+      return;
+    }
     // close all sub windows
     try {
       if (isLinux) {

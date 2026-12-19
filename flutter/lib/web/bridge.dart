@@ -1830,6 +1830,35 @@ class RustdeskImpl {
   String mainEduUninstall({required String password, dynamic hint}) =>
       'Not supported on the web client';
 
+  String mainEduValidatePassword({required String password, dynamic hint}) => '';
+
+  bool mainEduIsEduBuild({dynamic hint}) => false;
+
+  bool mainEduIsUiUnlocked({dynamic hint}) => false;
+
+  Future<void> mainEduLockUi({dynamic hint}) async {}
+
+  String mainEduNeedsRepair({dynamic hint}) => '';
+
+  bool mainEduServiceReady({dynamic hint}) => true;
+
+  String mainEduUiReadyRequirement({dynamic hint}) => '';
+
+  String mainEduRepairInstall({required String password, dynamic hint}) =>
+      'Not supported on the web client';
+
+  bool mainEduVerifyExistingPassword(
+          {required String password, dynamic hint}) =>
+      false;
+
+  bool mainCanExitApp({dynamic hint}) => true;
+
+  Future<void> mainEduSetUiUnlocked({required bool unlocked, dynamic hint}) async {}
+
+  Future<String> installInstallMeResult(
+          {required String options, required String path, dynamic hint}) =>
+      Future.value('Not supported on the web client');
+
   String mainGetDisplayName({dynamic hint}) => mainGetAppNameSync();
 
   bool sessionGetEnableTrustedDevices(

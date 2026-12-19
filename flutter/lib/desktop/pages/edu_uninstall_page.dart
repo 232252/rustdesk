@@ -20,6 +20,14 @@ class _EduUninstallPageState extends State<EduUninstallPage> {
   bool _busy = false;
 
   @override
+  void initState() {
+    super.initState();
+    if (!bind.mainEduIsPasswordSet()) {
+      _error = '管理密码未配置，请重新安装修复';
+    }
+  }
+
+  @override
   void dispose() {
     _password.dispose();
     super.dispose();
@@ -27,6 +35,10 @@ class _EduUninstallPageState extends State<EduUninstallPage> {
 
   Future<void> _uninstall() async {
     if (_busy) return;
+    if (!bind.mainEduIsPasswordSet()) {
+      setState(() => _error = '管理密码未配置，请重新安装修复');
+      return;
+    }
     if (_password.text.isEmpty) {
       setState(() => _error = '请输入管理密码');
       return;
@@ -92,7 +104,9 @@ class _EduUninstallPageState extends State<EduUninstallPage> {
                     ),
                     const SizedBox(width: 12),
                     ElevatedButton(
-                      onPressed: _busy ? null : _uninstall,
+                      onPressed: (_busy || !bind.mainEduIsPasswordSet())
+                          ? null
+                          : _uninstall,
                       child: const Text('确认卸载'),
                     ),
                   ],

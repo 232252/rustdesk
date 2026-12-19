@@ -38,6 +38,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:vector_math/vector_math.dart' show Vector2;
 
+import 'package:flutter_hbb/main.dart';
 import '../common.dart';
 import '../utils/image.dart' as img;
 import '../common/widgets/dialog.dart';
@@ -753,6 +754,10 @@ class FfiModel with ChangeNotifier {
     switch (url) {
       case kUrlActionClose:
         debugPrint("closing all instances");
+        if (!eduCanExit()) {
+          windowOnTop(null);
+          break;
+        }
         Future.microtask(() async {
           await rustDeskWinManager.closeAllSubWindows();
           windowManager.close();

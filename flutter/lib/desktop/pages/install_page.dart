@@ -72,11 +72,16 @@ class _InstallPageBodyState extends State<_InstallPageBody>
   final RxBool showProgress = false.obs;
   final RxBool btnEnabled = true.obs;
   final RxBool cancelEnabled = true.obs;
-  // Only a first install needs the administrator password; upgrades keep the stored one.
+  // A first install sets the administrator password; upgrades keep the stored one.
+  // When an upgrade finds the service not ready, the existing password is required
+  // to run a repair provisioning pass instead of installing silently broken.
   final bool needsAdminPassword = !bind.mainEduIsPasswordSet();
+  final bool needsRepair = bind.mainEduIsPasswordSet() &&
+      bind.mainEduNeedsRepair().isNotEmpty;
   late final TextEditingController passwordController;
   late final TextEditingController confirmController;
   final RxString passwordError = ''.obs;
+  final RxString installError = ''.obs;
 
   // todo move to theme.
   final buttonStyle = OutlinedButton.styleFrom(
@@ -260,7 +265,26 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                       )
                     ],
                   )).marginSymmetric(vertical: 2 * em),
-              if (needsAdminPassword) ...[
+              if (needsRepair) ...[
+                Text('修复安装',
+                    style: Theme.of(context).textTheme.titleSmall)
+                    .marginSymmetric(vertical: em / 2),
+                Text('服务密码未就绪，请输入现有管理密码以修复安装。',
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.error))
+                    .marginOnly(bottom: em / 2),
+                TextField(
+                  controller: passwordController,
+                  autofocus: true,
+                  obscureText: true,
+                  onSubmitted: (_) => install(),
+                  decoration: const InputDecoration(
+                    labelText: '现有管理密码',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                ).marginOnly(bottom: em / 2),
+              ] else if (needsAdminPassword) ...[
                 Text('设置管理密码',
                     style: Theme.of(context).textTheme.titleSmall)
                     .marginSymmetric(vertical: em / 2),
@@ -278,6 +302,7 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                             .marginOnly(right: 10),
                         TextField(
                           controller: passwordController,
+                          autofocus: true,
                           obscureText: true,
                           decoration: const InputDecoration(
                             border: OutlineInputBorder(),
@@ -293,6 +318,7 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                         TextField(
                           controller: confirmController,
                           obscureText: true,
+                          onSubmitted: (_) => install(),
                           decoration: const InputDecoration(
                             border: OutlineInputBorder(),
                             isDense: true,
@@ -310,6 +336,12 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                                 color: Theme.of(context).colorScheme.error))
                         .marginOnly(top: em / 2)),
               ],
+              Obx(() => installError.value.isEmpty
+                  ? const SizedBox.shrink()
+                  : Text(installError.value,
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.error))
+                      .marginOnly(top: em / 2)),
               Row(
                 children: [
                   Expanded(
@@ -336,19 +368,22 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                       style: buttonStyle,
                     ),
                   ),
-                  Offstage(
-                    offstage: bind.installShowRunWithoutInstall(),
-                    child: Obx(
-                      () => OutlinedButton.icon(
-                        icon: Icon(Icons.screen_share_outlined, size: 16),
-                        label: Text(translate('Run without install')),
-                        onPressed: btnEnabled.value
-                            ? () => bind.installRunWithoutInstall()
-                            : null,
-                        style: buttonStyle,
-                      ).marginOnly(left: 10),
+                  // Run without install is not offered on the education edition;
+                  // installation is the only way to set the administrator password.
+                  if (!bind.mainEduIsEduBuild())
+                    Offstage(
+                      offstage: bind.installShowRunWithoutInstall(),
+                      child: Obx(
+                        () => OutlinedButton.icon(
+                          icon: Icon(Icons.screen_share_outlined, size: 16),
+                          label: Text(translate('Run without install')),
+                          onPressed: btnEnabled.value
+                              ? () => bind.installRunWithoutInstall()
+                              : null,
+                          style: buttonStyle,
+                        ).marginOnly(left: 10),
+                      ),
                     ),
-                  ),
                 ],
               )
             ],
@@ -356,15 +391,31 @@ class _InstallPageBodyState extends State<_InstallPageBody>
         ));
   }
 
-  /// Returns true when the password fields are acceptable for a first install.
+  /// Returns true when the password fields are acceptable. Leading/trailing spaces
+  /// are kept as typed; the confirmation field catches mismatches.
   Future<bool> _validateAdminPassword() async {
+    if (needsRepair) {
+      final password = passwordController.text;
+      if (password.isEmpty) {
+        passwordError.value = '请输入现有管理密码';
+        return false;
+      }
+      final error = bind.mainEduRepairInstall(password: password);
+      if (error.isNotEmpty) {
+        passwordError.value = error;
+        return false;
+      }
+      passwordError.value = '';
+      return true;
+    }
     if (!needsAdminPassword) return true;
-    final password = passwordController.text.trim();
-    if (password.length < 4) {
-      passwordError.value = '密码至少 4 位';
+    final password = passwordController.text;
+    final ruleError = bind.mainEduValidatePassword(password: password);
+    if (ruleError.isNotEmpty) {
+      passwordError.value = '密码至少 6 位';
       return false;
     }
-    if (password != confirmController.text.trim()) {
+    if (password != confirmController.text) {
       passwordError.value = '两次输入的密码不一致';
       return false;
     }
@@ -376,9 +427,10 @@ class _InstallPageBodyState extends State<_InstallPageBody>
 
   Future<void> install() async {
     if (!btnEnabled.value) return;
+    installError.value = '';
     if (!await _validateAdminPassword()) return;
     final installPath = controller.text;
-    do_install() {
+    do_install() async {
       btnEnabled.value = false;
       cancelEnabled.value = false;
       showProgress.value = true;
@@ -386,7 +438,23 @@ class _InstallPageBodyState extends State<_InstallPageBody>
       if (startmenu.value) args += ' startmenu';
       if (desktopicon.value) args += ' desktopicon';
       if (printer.value) args += ' printer';
-      bind.installInstallMe(options: args, path: installPath);
+      final error =
+          await bind.installInstallMeResult(options: args, path: installPath);
+      if (!mounted) return;
+      showProgress.value = false;
+      if (error.isNotEmpty) {
+        installError.value = '安装失败: $error';
+        passwordError.value = '';
+        // Clear staged secret and allow a retry.
+        if (needsAdminPassword) {
+          await bind.mainEduStageInstallPassword(password: '');
+        }
+        btnEnabled.value = true;
+        cancelEnabled.value = true;
+        return;
+      }
+      // Success: the Rust side starts the installed app; close the installer window.
+      windowManager.close();
     }
 
     btnEnabled.value = false;
@@ -394,7 +462,7 @@ class _InstallPageBodyState extends State<_InstallPageBody>
       final confirmed =
           await confirmInstallDirectory(this.context, targetPath: installPath);
       if (!mounted || !confirmed) return;
-      do_install();
+      await do_install();
     } finally {
       if (mounted && !showProgress.value) btnEnabled.value = true;
     }

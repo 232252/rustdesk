@@ -82,6 +82,31 @@ inline DWORD RemoveService(const wchar_t* name) {
   return error == ERROR_SERVICE_MARKED_FOR_DELETE ? ERROR_SUCCESS : error;
 }
 
+inline DWORD ConfigureServiceFailureActions(SC_HANDLE service) {
+  SC_ACTION actions[3] = {
+      {SC_ACTION_RESTART, 5000},
+      {SC_ACTION_RESTART, 10000},
+      {SC_ACTION_RESTART, 30000},
+  };
+  SERVICE_FAILURE_ACTIONSW failure{};
+  failure.dwResetPeriod = 86400;
+  failure.cActions = 3;
+  failure.lpsaActions = actions;
+  if (!ChangeServiceConfig2W(service, SERVICE_CONFIG_FAILURE_ACTIONS,
+                             &failure)) {
+    return GetLastError();
+  }
+  // Also restart on clean exits with a non-zero exit code (e.g. the server
+  // process exiting after a transient startup failure).
+  SERVICE_FAILURE_ACTIONS_FLAG flag{};
+  flag.fFailureActionsOnNonCrashFailures = TRUE;
+  if (!ChangeServiceConfig2W(service, SERVICE_CONFIG_FAILURE_ACTIONS_FLAG,
+                             &flag)) {
+    return GetLastError();
+  }
+  return ERROR_SUCCESS;
+}
+
 inline DWORD InstallService(const wchar_t* name, const wchar_t* executable,
                             bool rollback_on_failure) {
   if (!*executable || wcschr(executable, L'"')) {
@@ -112,6 +137,22 @@ inline DWORD InstallService(const wchar_t* name, const wchar_t* executable,
   }
   if (!service) {
     return GetLastError();
+  }
+  if (created) {
+    // Best effort: keep the service running after crashes if the caller has
+    // permission to change the configuration (it created the service above).
+    ServiceHandle configurable(
+        OpenServiceW(manager.get(), name,
+                     SERVICE_CHANGE_CONFIG | SERVICE_QUERY_CONFIG),
+        CloseServiceHandle);
+    if (configurable) {
+      const DWORD failure_error = ConfigureServiceFailureActions(configurable.get());
+      if (failure_error != ERROR_SUCCESS) {
+        std::fwprintf(stderr,
+                      L"Failed to configure service failure actions: Windows error %lu\n",
+                      failure_error);
+      }
+    }
   }
   if (StartServiceW(service.get(), 0, nullptr)) {
     return ERROR_SUCCESS;

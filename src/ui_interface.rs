@@ -128,14 +128,42 @@ pub fn update_me(_path: String) {
     goto_install();
 }
 
+/// Runs the installation synchronously and returns a user-facing error message,
+/// empty on success. Used by the Flutter install page so failures are displayed
+/// on the page instead of a process exit that looks like success.
+pub fn install_me_result(options: String, path: String) -> String {
+    #[cfg(windows)]
+    {
+        match crate::platform::windows::install_me(&options, path, false, false) {
+            Ok(()) => String::new(),
+            Err(err) => {
+                log::error!("Installation failed: {err:#}");
+                format!("{err:#}")
+            }
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (options, path);
+        "Installation is only supported on Windows".to_owned()
+    }
+}
+
 #[inline]
 pub fn run_without_install() {
+    if crate::edu::is_edu_build() {
+        log::info!("Run without install is disabled on the education edition");
+        return;
+    }
     crate::run_me(vec!["--noinstall"]).ok();
     std::process::exit(0);
 }
 
 #[inline]
 pub fn show_run_without_install() -> bool {
+    if crate::edu::is_edu_build() {
+        return true;
+    }
     let mut it = std::env::args();
     if let Some(tmp) = it.next() {
         if crate::is_setup(&tmp) {
@@ -165,7 +193,9 @@ pub fn get_license() -> String {
 pub fn refresh_options() {
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
-        *OPTIONS.lock().unwrap() = Config::get_options();
+        let mut options = Config::get_options();
+        crate::edu::enforce_policy_in_options(&mut options);
+        *OPTIONS.lock().unwrap() = options;
     }
 }
 
@@ -234,6 +264,7 @@ pub fn is_option_fixed(key: &str) -> bool {
             .unwrap()
             .contains_key(key)
         || config::OVERWRITE_SETTINGS.read().unwrap().contains_key(key)
+        || (crate::edu::is_edu_build() && crate::edu::is_protected_option(key))
 }
 
 #[inline]
@@ -431,15 +462,24 @@ pub fn set_options(m: HashMap<String, String>) {
 }
 
 pub fn try_set_options(m: HashMap<String, String>) -> hbb_common::ResultType<()> {
+    #[allow(unused_mut)]
+    let mut m = m;
+    if crate::edu::is_edu_build() {
+        crate::edu::filter_protected_options(&mut m);
+    }
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
         if !crate::trusted_devices::config::changes_authentication(&m) {
-            *OPTIONS.lock().unwrap() = m.clone();
+            let mut cache = m.clone();
+            crate::edu::enforce_policy_in_options(&mut cache);
+            *OPTIONS.lock().unwrap() = cache;
             hbb_common::allow_err!(ipc::set_options(m));
             return Ok(());
         }
         ipc::set_options(m.clone())?;
-        *OPTIONS.lock().unwrap() = m;
+        let mut cache = m;
+        crate::edu::enforce_policy_in_options(&mut cache);
+        *OPTIONS.lock().unwrap() = cache;
     }
     #[cfg(any(target_os = "android", target_os = "ios"))]
     crate::trusted_devices::config::set_options(m)?;
@@ -466,6 +506,9 @@ pub fn set_auth_option(key: String, value: String) -> hbb_common::ResultType<()>
 
 #[inline]
 pub fn set_option(key: String, value: String) {
+    if crate::edu::is_edu_build() && crate::edu::reject_protected_option(&key, &value) {
+        return;
+    }
     if key == "2fa"
         || key == keys::OPTION_ENABLE_TRUSTED_DEVICES
         || key == keys::OPTION_TRUSTED_DEVICE_EXPIRATION
@@ -695,6 +738,10 @@ pub fn is_local_permanent_password_set() -> bool {
 }
 
 pub fn set_permanent_password_with_result(password: String) -> bool {
+    if crate::edu::is_edu_build() {
+        log::info!("Changing permanent password is disabled on the education edition");
+        return false;
+    }
     if config::Config::is_disable_change_permanent_password() {
         return false;
     }
@@ -1435,6 +1482,8 @@ async fn check_connect_status_(reconnect: bool, rx: mpsc::UnboundedReceiver<ipc:
                                 UI_STATUS.lock().unwrap().mouse_time = v;
                             }
                             Ok(Some(ipc::Data::Options(Some(v)))) => {
+                                let mut v = v;
+                                crate::edu::enforce_policy_in_options(&mut v);
                                 *OPTIONS.lock().unwrap() = v;
                                 *OPTION_SYNCED.lock().unwrap() = true;
                             }

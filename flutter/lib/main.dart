@@ -45,7 +45,46 @@ EduLockController get eduLock => _eduLockController ??= EduLockController(
       isPasswordSet: bind.mainEduIsPasswordSet(),
       verify: (password) async =>
           bind.mainEduVerifyPassword(password: password),
+      onUnlockedChanged: (unlocked) {
+        if (isDesktop && isEduBuild) {
+          bind.mainEduSetUiUnlocked(unlocked: unlocked);
+        }
+      },
     );
+
+/// True on the education-edition build (application identity EduMedia).
+bool get isEduBuild => bind.mainEduIsEduBuild();
+
+/// Cached service readiness notice; querying the service is slow, so it is
+/// refreshed once after startup instead of on every widget build.
+String _eduRepairNotice = '';
+String get eduRepairNotice => _eduRepairNotice;
+
+void refreshEduRepairNotice() {
+  if (isDesktop && isEduBuild) {
+    _eduRepairNotice = bind.mainEduNeedsRepair();
+  } else {
+    _eduRepairNotice = '';
+  }
+}
+
+/// Keeps the Rust-side unlock flag in sync when the window is hidden or closed.
+void eduRelock() {
+  if (!isDesktop || !isEduBuild) return;
+  eduLock.lock();
+  bind.mainEduLockUi();
+}
+
+/// Explicit exit paths call this instead of closing directly. When the UI is
+/// locked the window is shown again (lock page) and the exit is refused.
+bool eduCanExit() {
+  if (!isDesktop || !isEduBuild) return true;
+  if (bind.mainCanExitApp()) return true;
+  eduRelock();
+  windowManager.show();
+  windowManager.focus();
+  return false;
+}
 
 Future<void> main(List<String> args) async {
   earlyAssert();
@@ -153,8 +192,13 @@ void runMainApp(bool startService) async {
   if (startService) {
     gFFI.serverModel.startService();
   }
+  refreshEduRepairNotice();
   await Future.wait([gFFI.abModel.loadCache(), gFFI.groupModel.loadCache()]);
   gFFI.userModel.refreshCurrentUser();
+  // On the education build the UI is locked by default whenever a password is set.
+  if (isEduBuild) {
+    bind.mainEduSetUiUnlocked(unlocked: false);
+  }
   runApp(App());
 
   bool? alwaysOnTop;
@@ -174,6 +218,7 @@ void runMainApp(bool startService) async {
     debugPrint("handled by uni links: $handledByUniLinks");
     if (handledByUniLinks || handleUriLink(cmdArgs: kBootArgs)) {
       windowManager.hide();
+      eduRelock();
     } else {
       windowManager.show();
       windowManager.focus();
@@ -204,6 +249,7 @@ void runMultiWindow(
   String appType,
 ) async {
   await initEnv(appType);
+  refreshEduRepairNotice();
   final title = getWindowName();
   // set prevent close to true, we handle close event manually
   WindowController.fromWindowId(kWindowId!).setPreventClose(true);
@@ -244,9 +290,21 @@ void runMultiWindow(
       // no such appType
       exit(0);
   }
+  final Widget gated = (isDesktop && isEduBuild)
+      ? EduGate(
+          controller: eduLock,
+          forceLocked: eduRepairNotice.isNotEmpty,
+          buildLockPage: (context, controller) => EduLockPage(
+            controller: controller,
+            appName: bind.mainGetDisplayName(),
+            notice: eduRepairNotice.isEmpty ? null : eduRepairNotice,
+          ),
+          child: widget,
+        )
+      : widget;
   _runApp(
     title,
-    widget,
+    gated,
     MyTheme.currentThemeMode(),
   );
   // we do not hide titlebar on win7 because of the frame overflow.
@@ -299,12 +357,26 @@ void runMultiWindow(
 
 void runConnectionManagerScreen() async {
   await initEnv(kAppTypeConnectionManager);
+  refreshEduRepairNotice();
+  final Widget page = isDesktop && isEduBuild
+      ? EduGate(
+          controller: eduLock,
+          forceLocked: eduRepairNotice.isNotEmpty,
+          buildLockPage: (context, controller) => EduLockPage(
+            controller: controller,
+            appName: bind.mainGetDisplayName(),
+            notice: eduRepairNotice.isEmpty ? null : eduRepairNotice,
+          ),
+          child: const DesktopServerPage(),
+        )
+      : const DesktopServerPage();
   _runApp(
     '',
-    const DesktopServerPage(),
+    page,
     MyTheme.currentThemeMode(),
   );
-  final hide = await bind.cmGetConfig(name: "hide_cm") == 'true';
+  final hide = isEduBuild ||
+      await bind.cmGetConfig(name: "hide_cm") == 'true';
   gFFI.serverModel.hideCm = hide;
   if (hide) {
     await hideCmWindow(isStartup: true);
@@ -533,9 +605,12 @@ class _AppState extends State<App> with WidgetsBindingObserver {
           home: isDesktop
               ? EduGate(
                   controller: eduLock,
+                  forceLocked: isEduBuild && eduRepairNotice.isNotEmpty,
                   buildLockPage: (context, controller) => EduLockPage(
                     controller: controller,
                     appName: bind.mainGetDisplayName(),
+                    notice:
+                        eduRepairNotice.isEmpty ? null : eduRepairNotice,
                   ),
                   child: const DesktopTabPage(),
                 )
